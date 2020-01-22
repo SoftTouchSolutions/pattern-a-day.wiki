@@ -4,4 +4,6 @@ These design patterns are not hard to understand or implement. Our cheat-sheat w
 
 To make this workshop even more fun, we implement a game and use the design patterns to over-engineer the game and see how the patterns affect our game design. The designed game is the game of tic-tac-toe.
 
+![TicTacToe](img/tictactoe5.png)
+
 Day 0 goes into detail on the design of this game but in this post what I want to do is just to encourage you to go ahead and attempt design and implement this game and also read through the design patterns linked above and feel free to share your thoughts as I do here as well. The complete blog posts will be at https://github.com/SoftTouchSolutions/pattern-a-day/wiki/Home while the source code will live at https://github.com/softtouchsolutions/pattern-a-day.git.  I'll see you again soon.
