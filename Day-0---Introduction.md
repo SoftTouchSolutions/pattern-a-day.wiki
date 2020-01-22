@@ -18,8 +18,6 @@ That said, please note that asides these 23 “core” patterns, this workshop m
 
 So let’s dive in.  Here’s the catalogue of 23 design patterns to be considered in this workshop.  These have appropriately been categorised into three groups.  The structural category refers to class, interface and inheritance-oriented patterns. The creational category refers to patterns associated with objects and their instantiation.  Finally, the behavioural category refers to patterns associated with object behavior, event handling and object message passing.
 
-
-
 *   Structural
     1. Adapter:  Match interfaces of different classes
     2. Bridge: Separates an object’s interface from its implementation
@@ -47,7 +45,7 @@ So let’s dive in.  Here’s the catalogue of 23 design patterns to be consider
 Before, we dive into the game we develop along side the design pattern concepts.  This workshop which is based on the works of the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also make use of the Microsoft.NET implementations from which our list above was summarised [here](https://www.dofactory.com/net/design-patterns). We will also use this web resource as a primary reference for this workshop.
 
 
-# Project [structure](https://flutter.dev/docs/get-started/install)
+# Project structure
 
 The workshop project will follow this format.  As mentioned earlier, an initial MVP is rapidly prototyped and reiterated on.  A [github page](https://github.com/SoftTouchSolutions/pattern-a-day.git) is made available for contributors to fork.  While a track of all implemented patterns is being followed, there will be no particular order of implementation and contributors should feel free to add their thoughts and implementation to any of the design patterns regardless of existing implemented patterns.
 
@@ -55,11 +53,7 @@ Another thing that is worthy of note is that the project will also be implemente
 
 In order to avoid code duplication please take note of the following git branch structure and branch-naming convention which respectively take into consideration both the pattern and language implementation. Therefore contributors should make contributions into the corresponding branching apart from individual working copy branches users may also freely apply to existing branches. The branch-naming convention is as follows ```<pattern-x>_<language-y>```.  An illustration of the naming convention is given in the figure below.
 
-
-
-![alt_text](img/ghmap.png =250x)
-
-
+![alt_text](img/ghmap.png =250x250)
 
 # Tic-tac-toe Game Design
 
