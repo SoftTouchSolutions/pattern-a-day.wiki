@@ -53,11 +53,11 @@ The workshop project will follow this format.  As mentioned earlier, an initial 
 
 Another thing that is worthy of note is that the project will also be implemented in a non-trivial fashion and as such, may have to at a very early stage depend on external and non-core design patterns such as the repository pattern which implements an abstract data storage pipeline.  In addition as we are focusing on using these patterns to solve problems, we shall also use a separation of concerns strategy demonstrated in the model-view-controller (MVC) pattern.  Under the hood, the MVC pattern is an implementation of the strategy pattern.  While we don’t use a full-blown MVC with all the bells and whistles, we shall use the separation of concerns strategy and dependency injection to inject our implemented patterns into our demo application. Another serious challenge facing developers we hope to address during this workshop is that of having UI agnostic framework.  We hope to use the abstract-factory pattern to address this concern.
 
-In order to avoid code duplication please take note of the following git branch structure and branch-naming convention which respectively take into consideration both the pattern and language implementation. Therefore contributors should make contributions into the corresponding branching apart from individual working copy branches users may also freely apply to existing branches. The branch-naming convention is as follows <pattern-x>_<language-y>.  An illustration of the naming convention is given in the figure below.
+In order to avoid code duplication please take note of the following git branch structure and branch-naming convention which respectively take into consideration both the pattern and language implementation. Therefore contributors should make contributions into the corresponding branching apart from individual working copy branches users may also freely apply to existing branches. The branch-naming convention is as follows ```<pattern-x>_<language-y>```.  An illustration of the naming convention is given in the figure below.
 
 
 
-![alt_text](img/ghmap.png "image_tooltip")
+![alt_text](img/ghmap.png =250x)
 
 
 
