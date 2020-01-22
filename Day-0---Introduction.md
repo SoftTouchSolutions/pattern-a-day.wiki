@@ -2,8 +2,7 @@
 
 # Introduction
 
-Welcome to this workshop where we use a board game to attempt to breakdown software design patterns.  As there are 23 design patterns 
-
+Welcome to this workshop where we use a board game to attempt to breakdown software design patterns.  As there are 23 design software design patterns from the gang-of-four reference, we attempt to implement all 23 of the design patterns in the next 23+ days.
 
 ## What is a software design pattern?
 
