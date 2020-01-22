@@ -53,7 +53,7 @@ Another thing that is worthy of note is that the project will also be implemente
 
 In order to avoid code duplication please take note of the following git branch structure and branch-naming convention which respectively take into consideration both the pattern and language implementation. Therefore contributors should make contributions into the corresponding branching apart from individual working copy branches users may also freely apply to existing branches. The branch-naming convention is as follows ```<pattern-x>_<language-y>```.  An illustration of the naming convention is given in the figure below.
 
-![alt_text](img/ghmap.png =250x250)
+![alt_text](img/ghmap.png)
 
 # Tic-tac-toe Game Design
 
