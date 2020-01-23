@@ -4,17 +4,17 @@
 
 Welcome to another day in the series 23-Days-in-patterns.  In this series a practical project is used to break down 23 core design patterns defined in the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also make use of the Microsoft.NET implementations from which our list above was summarised [here](https://www.dofactory.com/net/design-patterns). We will also use this web resource as a primary reference for this workshop.  Today we consider the strategy pattern.
 
-Did you know that there are 3 ways in which design patterns can be categorised?  They are behavioural, structural and creational.  While creational is related to the way in which objects are instantiated, the other two are more or less entangled into one another but generally imply what their names mean.  In [Day 0](Day-0---Introduction.md), I elaborate on these three groups however, today, the strategy pattern, which is placed into the behavioural category, is the pattern in focus for today's workshop.  Before we dive in, it is worthy of mentioning that we follow the [dofactory.com's](https://dofactory.com/net/design-patterns) style of analysing the patterns and that is 
-1. Definition
-2. UML Class definition
+Did you know that there are 3 ways in which design patterns can be categorised?  They are behavioural, structural and creational.  While creational is related to the way in which objects are instantiated, the other two are more or less entangled into one another but generally imply what their names mean.  In [Day 0](Day-0---Introduction.md), I elaborate on these three groups however, today, the strategy pattern, which is placed into the behavioural category, is the pattern in focus for today's workshop.  Before we dive in, it is worthy of mentioning that we follow the [dofactory.com's](https://dofactory.com/net/design-patterns) style of analysing the patterns we however include a motivation for each pattern.  The presentation of each design pattern therefore takes the following format
+1. Definition: This is a brief summary of the design pattern
+2. UML Class definition: This is the design specification in language-neutral object oriented terminology using Unifed Modelling Language UML. You can get a primer here.
 3. Participants
-4. Code structure
-5. Applications
+4. Intent and Motivation
+5. Code structure
+6. Applications
 
 ## What is the strategy pattern?
 
-The strategy pattern has been defined as encapsulating elements of an algorithm into a class.  Or
-> a family of algorithms, encapsulate each one, and make them interchangeable. Strategy lets the algorithm vary independently from clients that use it.
+The strategy pattern has been defined as encapsulating elements of an algorithm into a class.  Or the encapsulation of a family of algorithms, such that they can be interchangeable and independent from clients that use them.
 
 In addition, we will also apply rapid prototyping and incremental design patterns.  And while these are not formal members of the core design pattern tools we shall consider, we reapply the design pattern methodology to these programming styles such that while we are using an actual product to illustrate design patterns, we begin with a minimum viable product (MVP).  The minimum viable product or MVP, is a prototype of the final product that meets the minimum requirements of the final product.  From the MVP, we continue to incrementally refactor the product taking into consideration various scenarios and refactoring our code with an appropriate design pattern until all the design patterns have been exhausted.
 
