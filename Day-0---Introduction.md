@@ -19,15 +19,6 @@ That said, please note that asides these 23 “core” patterns, this workshop m
 So let’s dive in.  Here’s the catalogue of 23 design patterns to be considered in this workshop.  These have appropriately been categorised into three groups.  The structural category refers to class, interface and inheritance-oriented patterns. The creational category refers to patterns associated with objects and their instantiation.  Finally, the behavioural category refers to patterns associated with object behavior, event handling and object message passing.
 
 *   Structural
-    1. Adapter:  Match interfaces of different classes
-    2. Bridge: Separates an object’s interface from its implementation
-    3. Composite: A tree structure of simple and composite objects
-    4. Decorator: Dynamically adds responsibilities to objects
-    5. Facade:  A single class that represents an entire subsystem
-    6. Flyweight: A fine-grained instance used for efficient sharing
-    15. Proxy: An object representing another object
-
-*   Behavioural
     1. Adapter:  Allow classes having different interfaces interact
     1. Bridge: Separates an object’s interface from its implementation (huh?)
     1. Composite: Allows an objects composition and sub-compositions to be treated uniformly using a tree interface
@@ -35,12 +26,24 @@ So let’s dive in.  Here’s the catalogue of 23 design patterns to be consider
     1. Facade:  A single class that represents the interface to an entire subsystem
     1. Flyweight: A fine-grained instance used for efficient sharing (huh?)
     1. Proxy: An object representing another object acting as a pre-processor.    
+*   Behavioural
+    1. Chain of Resp.  Adds of hierarchy to chain of objects processing requests
+    1. Command: Ability to handle commands as objects with an undo utility 
+    1. Interpreter: a way to include language elements in a program (huh?)
+    1. Iterator: adds the ability to sequentially access elements of a collection
+    1. Mediator: Seems to behave like the adapter but at an object level.
+    1. Memento: Ability to reflect all object members so as to capture and restore the object’s internal state
+    1. Observer: Notifies subscribers of when an object’s state has changed.
+    1. State: Ability to fire behaviours based on state change
+    1. Strategy: Encapsulates an algorithm in a class
+    1. Template: Defines skeleton of an algorithm deferring certain steps to sub-classes
+    1. Visitor: Defines new operation without change
 *   Creational
-    1. Abstract factory: creates an instance of several families of classes 
-    17. Builder: separates object construction from its representation
-    18. Factory: Creates an instance of several derived classes
-    19. Prototype: A fully initialised instance to be copied or cloned
-    20. Singleton: A class of which only a single instance can exist
+    1. Abstract factory: interface for instantiating families of classes 
+    1. Builder: separates object construction from the representation
+    1. Factory: Defers an objects instantiation to subclasses
+    1. Prototype: copy fully initialised objects based on particular object states
+    1. Singleton: A class of which only a single instance can exist
 
 Before, we dive into the game we develop along side the design pattern concepts.  This workshop which is based on the works of the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also make use of the Microsoft.NET implementations from which our list above was summarised [here](https://www.dofactory.com/net/design-patterns). We will also use this web resource as a primary reference for this workshop.
 
