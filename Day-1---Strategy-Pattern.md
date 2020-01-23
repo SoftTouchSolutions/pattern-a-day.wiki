@@ -6,7 +6,7 @@ Welcome to another day in the series 23-Days-in-patterns.  In this series a prac
 
 Did you know that there are 3 ways in which design patterns can be categorised?  They are behavioural, structural and creational.  While creational is related to the way in which objects are instantiated, the other two are more or less entangled into one another but generally imply what their names mean.  In [Day 0](Day-0---Introduction.md), I elaborate on these three groups however, today, the strategy pattern, which is placed into the behavioural category, is the pattern in focus for today's workshop.  Before we dive in, it is worthy of mentioning that we follow the [dofactory.com's](https://dofactory.com/net/design-patterns) style of analysing the patterns we however include a motivation for each pattern.  The presentation of each design pattern therefore takes the following format
 1. Definition: This is a brief summary of the design pattern
-2. UML Class definition: This is the design specification in language-neutral object oriented terminology using Unifed Modelling Language UML. You can get a primer here.
+2. UML Class definition: This is the design specification in language-neutral object oriented terminology using Unifed Modelling Language UML. You can get a primer [here](https://www.uml-diagrams.org/class-reference.html).
 3. Participants
 4. Intent and Motivation
 5. Code structure
