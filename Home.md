@@ -6,4 +6,4 @@ To make this workshop even more fun, we implement a game and use the design patt
 
 ![TicTacToe](img/tictactoe5.png)
 
-[Day 0](Day-0---Introduction) goes into detail on the design of this game but in this post what I want to do is just to encourage you to go ahead and attempt design and implement this game and also read through the design patterns linked above and feel free to share your thoughts as I do here as well. The complete blog posts will be at https://github.com/SoftTouchSolutions/pattern-a-day/wiki/Home while the source code will live at https://github.com/softtouchsolutions/pattern-a-day.git.  I'll see you again soon.
+[Day 0](Day-0---Introduction) goes into detail on the design of this game but in this post what I want to do is just to encourage you to go ahead and attempt design and implement this game and also read through the design patterns linked above and feel free to share your thoughts as I do here as well. The complete blog posts will be at https://github.com/SoftTouchSolutions/pattern-a-day/wiki/Home while the source code will live at https://github.com/softtouchsolutions/pattern-a-day.git.  I'll see you in [Day 0](Day-0---Introduction) .
