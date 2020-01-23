@@ -145,11 +145,11 @@ The next software artifact we derive from the requirements is that for each play
 
 From the above analysis, we have enough information to design the implementation of phase 0 of the workshop project.  Here’s what the new algorithm looks like:
 
-![alt_text](img/cdm.png "image_tooltip")
+![alt_text](img/23-Days0.png "image_tooltip")
 
 Here we see that the game-logic can be implemented in a class with three methods namely: isBoardFilled(), getNextState() and checkState() which we consider a better name to be isWinState(). These are in addition to a static gameLoop() method which represents the game logic.  We now obtain the following class diagram.
 
-![alt_text](img/23-Days0.png "image_tooltip")
+![alt_text](img/cdm.png "image_tooltip")
 
 In the above diagram, we have already developed the algorithm for the game loop which we called the game logic.  In the next section we develop the algorithm for the remaining three methods.
 
