@@ -26,16 +26,15 @@ So let’s dive in.  Here’s the catalogue of 23 design patterns to be consider
     5. Facade:  A single class that represents an entire subsystem
     6. Flyweight: A fine-grained instance used for efficient sharing
     15. Proxy: An object representing another object
+
 *   Behavioural
-    1. Chain of Resp.  A way of passing a request between chain of objects
-    8. Command: encapsulate a command request as an object
-    9. Interpreter: a way to include language elements in a program
-    10. Iterator: sequentially access the elements of a collection
-    11. Mediator: Defines simplified communication between classes
-    12. Memento: Capture and restore an object’s internal state
-    13. Observer: A way of notifying change to a number of classes
-    14. State: Alter an objects behavior when its state changes
-    
+    1. Adapter:  Allow classes having different interfaces interact
+    1. Bridge: Separates an object’s interface from its implementation (huh?)
+    1. Composite: Allows an objects composition and sub-compositions to be treated uniformly using a tree interface
+    1. Decorator: Dynamically adds functionality to objects
+    1. Facade:  A single class that represents the interface to an entire subsystem
+    1. Flyweight: A fine-grained instance used for efficient sharing (huh?)
+    1. Proxy: An object representing another object acting as a pre-processor.    
 *   Creational
     1. Abstract factory: creates an instance of several families of classes 
     17. Builder: separates object construction from its representation
