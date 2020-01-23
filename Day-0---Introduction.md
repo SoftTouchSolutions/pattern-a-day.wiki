@@ -25,6 +25,7 @@ So let’s dive in.  Here’s the catalogue of 23 design patterns to be consider
     4. Decorator: Dynamically adds responsibilities to objects
     5. Facade:  A single class that represents an entire subsystem
     6. Flyweight: A fine-grained instance used for efficient sharing
+    15. Proxy: An object representing another object
 *   Behavioural
     1. Chain of Resp.  A way of passing a request between chain of objects
     8. Command: encapsulate a command request as an object
@@ -34,7 +35,7 @@ So let’s dive in.  Here’s the catalogue of 23 design patterns to be consider
     12. Memento: Capture and restore an object’s internal state
     13. Observer: A way of notifying change to a number of classes
     14. State: Alter an objects behavior when its state changes
-    15. Proxy: An object representing another object
+    
 *   Creational
     1. Abstract factory: creates an instance of several families of classes 
     17. Builder: separates object construction from its representation
