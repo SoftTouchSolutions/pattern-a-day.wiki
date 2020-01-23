@@ -1,6 +1,6 @@
 What's up guys and welcome to my 23-day series titled 23-days-in-patterns or (A-pattern-a-day). In this series I try hard to cover a design pattern every day and when unable, I hope somebody else will take up that mantle and do one or two. 
 
-These design patterns are not hard to understand or implement. Our cheat-sheat will be taken from the dofactory.com website where they explain in simple terms each design patterns and implement them using C#.
+These design patterns are not hard to understand or implement. Our cheat-sheat will be taken from the [dofactory.com](https://www.dofactory.com/net/design-patterns) website where they explain in simple terms each design patterns and implement them using C#.
 
 To make this workshop even more fun, we implement a game and use the design patterns to over-engineer the game and see how the patterns affect our game design. The designed game is the game of tic-tac-toe.
 
