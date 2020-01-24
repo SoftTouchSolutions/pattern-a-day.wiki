@@ -29,7 +29,13 @@ The Strategy patterns includes
 may define an interface that lets Strategy access its data.
 
 # Tic-tac-toe Intent and Motivation
+To apply the strategy pattern to our game, make the algorithm to be the game.  The algorithm interface is the game loop because most if not all games will consist of this process.  This has now succesfully abstracted a family of algorithms (game) and the concrete strategy (TicTacToe).
 
+Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game of TicTacToe in phases.
+
+# Tic-tac-toe Code Structure
+
+# Tic-tac-toe Application
 Recall our game alagorithm:
 ![alt_text](img/23-Days0.png "image_tooltip")
 
