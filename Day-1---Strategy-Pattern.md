@@ -45,5 +45,5 @@ Here we see that the game-logic can be implemented in a class with three methods
 
 In the above diagram, we have already developed the algorithm for the game loop which we called the game logic.  In the next section we develop the algorithm for the remaining three methods.
 
-## [Dart Implementation](https://dartpad.dartlang.org/a230864f8ddb7895f22a3c5166375bee)
+## [https://github.com/SoftTouchSolutions/pattern-a-day/tree/master/dart_flutter/tictactoe)
 
