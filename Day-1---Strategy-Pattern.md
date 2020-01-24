@@ -18,8 +18,9 @@ The strategy pattern has been defined as encapsulating elements of an algorithm 
 
 
 # Strategy Pattern UML
+![Strategy Pattern](img/strategy_uml.png)
 
-Participating Structure
+# Participating Structure
 
 The Strategy patterns includes
 1. Strategy  (SortStrategydeclares an interface common to all supported algorithms. Context uses this interface to call the algorithm defined by a 
