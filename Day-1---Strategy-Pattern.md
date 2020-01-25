@@ -43,12 +43,31 @@ In the above image, the context class is the UIContext, the GameStrategy is used
 Also note that in the above illustration.  Only one strategy is implemented.  In later patterns, we will be adding to the list of implementing game strategies. However, in we use the above concrete strategy as our default starting concrete strategy of the strategy pattern implementation.
 
 # Tic-tac-toe Strategy Code Structure
-
-# Tic-tac-toe Application
 Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game of TicTacToe in phases.
 ![](img/phases.PNG)
 
 We continue this implementation at phase 2 where we implement a UI client for our game strategy.
+
+```lang:dart
+abstract class IGameStrategy {
+  IGameState gameState;
+  IWinState winState
+  void gamePlay();
+}
+
+class TicTacToeGame implements IGameStrategy {
+  @override
+  List gameState = ['-','-','-','-','-','-','-','-','-'];
+  @override
+  List winStates = [[0,1,2],..]
+
+  @override
+  void gamePlay() {
+    ...;
+  }
+}
+```
+# Tic-tac-toe Application
 
 Recall our game alagorithm:
 ![alt_text](img/23-Days0.png "image_tooltip")
