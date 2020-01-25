@@ -67,7 +67,8 @@ class TicTacToeGame implements IGameStrategy {
   }
 }
 ```
-# Tic-tac-toe Application
+
+The above code structure gives the general implementation for the strategy interface and the concrete strategy class.  In the next section we show how this is put together with the calling client with some slight modifications.
 
 Recall our game alagorithm:
 ![alt_text](img/23-Days0.png "image_tooltip")
@@ -77,6 +78,12 @@ Here we see that the game-logic can be implemented in a class with three methods
 ![alt_text](img/cdm.png "image_tooltip")
 
 In the above diagram, we have already developed the algorithm for the game loop which we called the game logic.  In the next section we develop the algorithm for the remaining three methods.
+
+
+# Tic-tac-toe Application
+
+In the implementation below 
+
 
 ## [Flutter Implementation](https://github.com/SoftTouchSolutions/pattern-a-day/tree/master/dart_flutter/tictactoe)
 
