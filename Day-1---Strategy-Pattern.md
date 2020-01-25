@@ -23,18 +23,22 @@ The strategy pattern has been defined as encapsulating elements of an algorithm 
 # Participating Structure
 
 The Strategy patterns includes
-1. Strategy  (SortStrategydeclares an interface common to all supported algorithms. Context uses this interface to call the algorithm defined by a 
-2. ConcreteStrategy ConcreteStrategy  (QuickSort, ShellSort, MergeSort) implements the algorithm using the Strategy interface
-3. Context  (SortedList): is configured with a ConcreteStrategy object maintains a reference to a Strategy object
-may define an interface that lets Strategy access its data.
+1. Strategy is the interface to be implemented by all ConcretStrategy algorithms. 
+2. ConcreteStrategy Various concrete algorithms supporting the general interface
+3. Context: This object is configured with a ConcreteStrategy object and maintains a reference to a Strategy object.  It
+may also define an interface that lets Strategy access its data.
 
 # Tic-tac-toe Intent and Motivation
-To apply the strategy pattern to our game, make the algorithm to be the game.  The algorithm interface is the game loop because most if not all games will consist of this process.  This has now succesfully abstracted a family of algorithms (game) and the concrete strategy (TicTacToe).
 
-Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game of TicTacToe in phases.
+The strategy pattern, from the definition, helps to separate algorithms from clients that use them. This is a service-oriented architecture and separation of concerns.  Within the SOLID framework the term Single Responsibility Principle (SRP). 
+
+Strategy, however, goes a step further by defining an interface for dependency injection for the family of algorithms separated from their calling classes and in likewise the calling clients may facilitate cohesion by defining a data access interface.
+
+To apply the strategy pattern to our game, make the strategy  to be Game.  The algorithm interface is the game-loop because most if not all games will consist of this process.  This has now succesfully abstracted a family of algorithms (game) and the concrete strategy (TicTacToe).
+
 
 # Tic-tac-toe Code Structure
-
+Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game of TicTacToe in phases.
 # Tic-tac-toe Application
 Recall our game alagorithm:
 ![alt_text](img/23-Days0.png "image_tooltip")
