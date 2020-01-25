@@ -70,20 +70,309 @@ class TicTacToeGame implements IGameStrategy {
 
 The above code structure gives the general implementation for the strategy interface and the concrete strategy class.  In the next section we show how this is put together with the calling client with some slight modifications.
 
-Recall our game alagorithm:
+Recall the game logic:
 ![alt_text](img/23-Days0.png "image_tooltip")
 
-Here we see that the game-logic can be implemented in a class with three methods namely: isBoardFilled(), getNextState() and checkState() which we consider a better name to be isWinState(). These are in addition to a static gameLoop() method which represents the game logic.  We now obtain the following class diagram.
-
-![alt_text](img/cdm.png "image_tooltip")
-
-In the above diagram, we have already developed the algorithm for the game loop which we called the game logic.  In the next section we develop the algorithm for the remaining three methods.
-
+This logic we called gameLoop() in phase one is now replaced by gamePlay() method which is the interface of the game. In addition to isBoardFilled(), getNextState() and checkState() , in phase 1, we added a private method _next(). In this phase we also add the method reset() and the member winstring.
 
 # Tic-tac-toe Application
 
-In the implementation below 
+```lang:flutter
+import 'dart:math';
 
+class TicTacToe {
+
+  final _random = new Random();
+  final List winstates = const [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
+  ];
+  List gameState = ['-', '-', '-', '-', '-', '-', '-', '-', '-'];
+  bool XTurnToPlay = true;
+  String winner="";
+
+  static void gameLoop() {
+    var tictactoe = new TicTacToe();
+    tictactoe.getNextState();
+    while (!tictactoe.isBoardFilled()) {
+      tictactoe.getNextState();
+      if (tictactoe.isWinState())break;
+    }
+    if(tictactoe.isWinState())
+      print((tictactoe.XTurnToPlay ? 'O' : 'X') + ' wins');
+    else 
+      print('game was a draw');
+    tictactoe.printState();
+  }
+  void reset(){
+    this.gameState = ['-', '-', '-', '-', '-', '-', '-', '-', '-'];
+    this.XTurnToPlay = true;
+    this.winner="";
+  }
+  void play(){
+    if(this.isWinState()||this.isBoardFilled())this.reset();
+      this.getNextState();
+  }
+  void getNextState() {
+    int v = _next(0, 9);
+    while (this.gameState[v] != '-') {
+      v = _next(0, 9);
+    }
+    this.gameState[v] = this.XTurnToPlay ? 'X' : 'O';
+    this.XTurnToPlay = !this.XTurnToPlay;
+    this.winner=this.isWinState()?(this.XTurnToPlay?'O':'X')+' wins':(this.isBoardFilled()?'game was a draw':'');
+  }
+
+  bool isWinState() {
+    return this
+        .winstates
+        .fold(false, (t, e) 
+              => t || (e.fold(true, (x, y) 
+                              => x && (this.gameState[e[0]] == this.gameState[y]) && (this.gameState[e[0]]!='-'))));
+  }
+
+  bool isBoardFilled() {
+    return !this.gameState.contains('-');
+  }
+  
+  void printState(){
+    var sb=StringBuffer();
+    for(var i=0;i<3;i++){
+      for(var j=0;j<3;j++)
+        sb.write(this.gameState[i*3+j]);
+      print(sb);
+      sb.clear();
+    }
+  }
+
+  /**
+   * Generates a positive random integer uniformly distributed on the      range
+   * from [min], inclusive, to [max], exclusive.
+   */
+  int _next(int min, int max) => min + _random.nextInt(max - min);
+  void testWinState(){
+    for(var i=0;i<this.winstates.length;i++){
+      print("${this.winstates[i][0]}=${this.gameState[this.winstates[i][0]]}:${this.gameState[this.winstates[i][0]]!='-'}");
+      print("${this.winstates[i][1]}=${this.gameState[this.winstates[i][1]]}:${this.gameState[this.winstates[i][1]]!='-'}");
+      print("${this.winstates[i][2]}=${this.gameState[this.winstates[i][2]]}:${this.gameState[this.winstates[i][2]]!='-'}");
+    }
+  }
+}
+
+void main() {
+
+//   var ttt=new TicTacToe();
+//   ttt.gameState = ['O', '-', 'X', 'X', 'O', 'X', '-', 'X', 'O'];
+//   ttt.printState();
+//   print(ttt.isBoardFilled());
+//   ttt.getNextState();
+//   ttt.printState();
+//   print(ttt.isBoardFilled());
+//   ttt.getNextState();
+//   ttt.printState();
+//   print(ttt.isBoardFilled());
+ TicTacToe.gameLoop();
+}
+
+
+import 'package:tictactoe/TicTacToe.dart';
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: ThemeData(
+        // This is the theme of your application.
+        //
+        // Try running your application with "flutter run". You'll see the
+        // application has a blue toolbar. Then, without quitting the app, try
+        // changing the primarySwatch below to Colors.green and then invoke
+        // "hot reload" (press "r" in the console where you ran "flutter run",
+        // or simply save your changes to "hot reload" in a Flutter IDE).
+        // Notice that the counter didn't reset back to zero; the application
+        // is not restarted.
+        primarySwatch: Colors.blue,
+      ),
+      home: MyHomePage(title: 'TicTacToe Demo'),
+    );
+  }
+}
+
+class MyHomePage extends StatefulWidget {
+  MyHomePage({Key key, this.title}) : super(key: key);
+
+  // This widget is the home page of your application. It is stateful, meaning
+  // that it has a State object (defined below) that contains fields that affect
+  // how it looks.
+
+  // This class is the configuration for the state. It holds the values (in this
+  // case the title) provided by the parent (in this case the App widget) and
+  // used by the build method of the State. Fields in a Widget subclass are
+  // always marked "final".
+
+  final String title;
+
+  @override
+  _MyHomePageState createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+  var _tictactoe=TicTacToe();
+
+  void _incrementCounter() {
+    setState(() {
+      // This call to setState tells the Flutter framework that something has
+      // changed in this State, which causes it to rerun the build method below
+      // so that the display can reflect the updated values. If we changed
+      // _counter without calling setState(), then the build method would not be
+      // called again, and so nothing would appear to happen.
+      _tictactoe.play();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // This method is rerun every time setState is called, for instance as done
+    // by the _incrementCounter method above.
+    //
+    // The Flutter framework has been optimized to make rerunning build methods
+    // fast, so that you can just rebuild anything that needs updating rather
+    // than having to individually change instances of widgets.
+    return Scaffold(
+      appBar: AppBar(
+        // Here we take the value from the MyHomePage object that was created by
+        // the App.build method, and use it to set our appbar title.
+        title: Text(widget.title),
+      ),
+      body: Center(
+        // Center is a layout widget. It takes a single child and positions it
+        // in the middle of the parent.
+        child: Column(
+          // Column is also a layout widget. It takes a list of children and
+          // arranges them vertically. By default, it sizes itself to fit its
+          // children horizontally, and tries to be as tall as its parent.
+          //
+          // Invoke "debug painting" (press "p" in the console, choose the
+          // "Toggle Debug Paint" action from the Flutter Inspector in Android
+          // Studio, or the "Toggle Debug Paint" command in Visual Studio Code)
+          // to see the wireframe for each widget.
+          //
+          // Column has various properties to control how it sizes itself and
+          // how it positions its children. Here we use mainAxisAlignment to
+          // center the children vertically; the main axis here is the vertical
+          // axis because Columns are vertical (the cross axis would be
+          // horizontal).
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Container(
+              child: Center(child: Text('${_tictactoe.winner}',
+                      style: TextStyle(fontSize: 45),
+                      textAlign: TextAlign.center,
+                    ),)
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Container(
+                  width: 50,
+                  child: Center(child: Text('${_tictactoe.gameState[0]}',
+                    style: TextStyle(fontSize: 45),
+                    textAlign: TextAlign.center,
+                  ),)
+                ),
+                Container(
+                  width: 50,
+                  child: Center(child: Text('${_tictactoe.gameState[1]}',
+                    style: TextStyle(fontSize: 45),
+                    textAlign: TextAlign.center,
+                  ),)
+                ),
+                Container(
+                  width: 50,
+                  child: Center(child: Text('${_tictactoe.gameState[2]}',
+                    style: TextStyle(fontSize: 45),
+                    textAlign: TextAlign.center,
+                  ),)
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Container(
+                  width: 50,
+                  child: Center(child: Text('${_tictactoe.gameState[3]}',
+                      style: TextStyle(fontSize: 45),
+                      textAlign: TextAlign.center,
+                    ),)
+                ),
+                Container(
+                  width: 50,
+                  child: Center(child: Text('${_tictactoe.gameState[4]}',
+                      style: TextStyle(fontSize: 45),
+                      textAlign: TextAlign.center,
+                    ),)
+                ),
+                Container(
+                  width: 50,
+                  child: Center(child: Text('${_tictactoe.gameState[5]}',
+                      style: TextStyle(fontSize: 45),
+                      textAlign: TextAlign.center,
+                    ),)
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Container(
+                  width: 50,
+                  child: Center(child: Text('${_tictactoe.gameState[6]}',
+                      style: TextStyle(fontSize: 45),
+                      textAlign: TextAlign.center,
+                    ),)
+                ),
+                Container(
+                  width: 50,
+                  child: Center(child: Text('${_tictactoe.gameState[7]}',
+                      style: TextStyle(fontSize: 45),
+                      textAlign: TextAlign.center,
+                    ),)
+                ),
+                Container(
+                  width: 50,
+                  child: Center(child: Text('${_tictactoe.gameState[8]}',
+                      style: TextStyle(fontSize: 45),
+                      textAlign: TextAlign.center,
+                    ),)
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _incrementCounter,
+        tooltip: 'Increment',
+        child: Icon(Icons.add),
+      ), // This trailing comma makes auto-formatting nicer for build methods.
+    );
+  }
+}
+
+```
 
 ## [Flutter Implementation](https://github.com/SoftTouchSolutions/pattern-a-day/tree/master/dart_flutter/tictactoe)
 
