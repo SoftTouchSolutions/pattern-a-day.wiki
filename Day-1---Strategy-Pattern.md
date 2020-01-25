@@ -34,14 +34,19 @@ The strategy pattern, from the definition, helps to separate algorithms from cli
 
 Strategy, however, goes a step further by defining an interface for dependency injection for the family of algorithms separated from their calling classes and in likewise the calling clients may facilitate cohesion by defining a data access interface.
 
-To apply the strategy pattern to our game, make the strategy  to be Game.  The algorithm interface is the game-loop because most if not all games will consist of this process.  This has now succesfully abstracted a family of algorithms (game) and the concrete strategy (TicTacToe).
+To apply the strategy pattern to our game, make the strategy  to be Game.  The algorithm interface is the game-loop because most if not all games will consist of this process.  This has now succesfully abstracted a family of algorithms (game) and the concrete strategy (TicTacToe).  This algorithm can now be called from a user interface client.
 ![tictactoe strategy](img/tictactoe_strategy.png)
 
-In the above image, the context class is the UIContext, as we will be using the GameStrategy in the user interface class of a flutter application.
+In the above image, the context class is the UIContext, the GameStrategy is used in the user interface class of a flutter application.
 
-# Tic-tac-toe Code Structure
-Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game of TicTacToe in phases.
+# Tic-tac-toe Strategy Code Structure
+
 # Tic-tac-toe Application
+Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game of TicTacToe in phases.
+![](img/phases.PNG)
+
+We continue this implementation at phase 2 where we implement a UI client for our game strategy.
+
 Recall our game alagorithm:
 ![alt_text](img/23-Days0.png "image_tooltip")
 
