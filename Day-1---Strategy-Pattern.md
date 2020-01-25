@@ -35,7 +35,7 @@ The strategy pattern, from the definition, helps to separate algorithms from cli
 Strategy, however, goes a step further by defining an interface for dependency injection for the family of algorithms separated from their calling classes and in likewise the calling clients may facilitate cohesion by defining a data access interface.
 
 To apply the strategy pattern to our game, make the strategy  to be Game.  The algorithm interface is the game-loop because most if not all games will consist of this process.  This has now succesfully abstracted a family of algorithms (game) and the concrete strategy (TicTacToe).
-
+![tictactoe strategy](img/tictactoe_strategy.png)
 
 # Tic-tac-toe Code Structure
 Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game of TicTacToe in phases.
