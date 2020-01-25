@@ -7,10 +7,10 @@ Welcome to another day in the series 23-Days-in-patterns.  In this series a prac
 Did you know that there are 3 ways in which design patterns can be categorised?  They are behavioural, structural and creational.  While creational is related to the way in which objects are instantiated, the other two are more or less entangled into one another but generally imply what their names mean.  In [Day 0](Day-0---Introduction.md), I elaborate on these three groups however, today, the strategy pattern, which is placed into the behavioural category, is the pattern in focus for today's workshop.  Before we dive in, it is worthy to mention that we follow a similar style of analysing the patterns as [dofactory.com](https://dofactory.com/net/design-patterns).  In addition  a motivation for each pattern is included.  The presentation of each design pattern therefore takes the following format
 1. Definition: This is a brief summary of the design pattern
 2. UML Class definition: This is the design specification in language-neutral object oriented terminology using Unifed Modelling Language UML. You can get a primer [here](https://www.uml-diagrams.org/class-reference.html).
-3. Participants
-4. Intent and Motivation
-5. Code structure
-6. Applications
+3. Participants: Objects, classes, methods, interfaces involved in making up the pattern
+4. Intent and Motivation:  The problem being solved by the design pattern
+5. Code structure:  What the design pattern looks like in code
+6. Applications: How the code will be applied in our game or otherwise
 
 # What is the strategy pattern?
 
@@ -23,7 +23,7 @@ The strategy pattern has been defined as encapsulating elements of an algorithm 
 # Participating Structure
 
 The Strategy patterns includes
-1. Strategy is the interface to be implemented by all ConcretStrategy algorithms. 
+1. Strategy is the interface to be implemented by all ConcreteStrategy algorithms. 
 2. ConcreteStrategy Various concrete algorithms supporting the general interface
 3. Context: This object is configured with a ConcreteStrategy object and maintains a reference to a Strategy object.  It
 may also define an interface that lets Strategy access its data.
@@ -78,10 +78,12 @@ This logic we called gameLoop() in phase one is now replaced by gamePlay() metho
 
 # Tic-tac-toe Application
 
+The most important modification we make to our TicTacToeGame is that in the implementation we skipped the implemenation of the abstract strategy for the sake of simplification.  Please note however that moving on in future implementations the full implementation of the strategy pattern will be followed.
+
 ```lang:flutter
 import 'dart:math';
 
-class TicTacToe {
+class TicTacToeGame {
 
   final _random = new Random();
   final List winstates = const [
@@ -229,7 +231,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  var _tictactoe=TicTacToe();
+  var _tictactoe=TicTacToeGame();
 
   void _incrementCounter() {
     setState(() {
