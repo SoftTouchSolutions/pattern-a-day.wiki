@@ -37,6 +37,8 @@ Strategy, however, goes a step further by defining an interface for dependency i
 To apply the strategy pattern to our game, make the strategy  to be Game.  The algorithm interface is the game-loop because most if not all games will consist of this process.  This has now succesfully abstracted a family of algorithms (game) and the concrete strategy (TicTacToe).
 ![tictactoe strategy](img/tictactoe_strategy.png)
 
+In the above image, the context class is the UIContext, as we will be using the GameStrategy in the user interface class of a flutter application.
+
 # Tic-tac-toe Code Structure
 Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game of TicTacToe in phases.
 # Tic-tac-toe Application
