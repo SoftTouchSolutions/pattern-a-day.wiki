@@ -71,6 +71,7 @@ class TicTacToeGame implements IGameStrategy {
 The above code structure gives the general implementation for the strategy interface and the concrete strategy class.  In the next section we show how this is put together with the calling client with some slight modifications.
 
 Recall the game logic:
+
 ![alt_text](img/23-Days0.png "image_tooltip")
 
 This logic we called gameLoop() in phase one is now replaced by gamePlay() method which is the interface of the game. In addition to isBoardFilled(), getNextState() and checkState() , in phase 1, we added a private method _next(). In this phase we also add the method reset() and the member winstring.
