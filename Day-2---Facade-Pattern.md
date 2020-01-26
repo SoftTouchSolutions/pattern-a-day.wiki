@@ -57,3 +57,5 @@ The above code structure shows game play making calles two internal methods whic
 Below is the git diff between the two revisions containing the unfacade and facade changes.
 
 ![](facade_diff.png)
+
+We realise just how readable and simplified the facade pattern can be when you compare the difference between the facade(right) and unfacade code(left).
