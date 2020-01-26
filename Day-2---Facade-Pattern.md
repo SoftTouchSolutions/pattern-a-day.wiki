@@ -60,4 +60,4 @@ Below is the git diff between the two revisions containing the unfacade and faca
 
 ![facade diff](img/facade_diff.png)
 
-We realise just how readable and simplified the facade pattern can be when you compare the difference between the facade on the right and unfacade code on the left.
+We realise just how readable and simplified the facade pattern can make your code when you compare the difference between the facade on the right and unfacade code on the left.
