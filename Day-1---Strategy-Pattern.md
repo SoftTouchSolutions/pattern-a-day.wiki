@@ -68,7 +68,7 @@ class TicTacToeGame implements IGameStrategy {
 }
 ```
 
-The above code structure gives the general implementation for the strategy interface and the concrete strategy class.  In the next section we show how this is put together with the calling client with some slight modifications.
+The above code structure gives the general implementation for the strategy interface and the concrete strategy class.  The generic strategy inteface being IGameStrategy and the concrete strategy here is the TicTacToeGame.  In the next section we show how this is put together with the calling ui client and some slight modifications.
 
 Recall the game logic:
 

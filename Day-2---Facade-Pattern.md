@@ -22,10 +22,12 @@ The purpose of the facade design is to simplify a complex interface.  A simple a
 
 ![tictactoe strategy](img/tictactoe_facade.png)
 
-In the above image, the context class is the UIContext, the GameStrategy is used in the user interface class of a flutter application.
+In the above image, We see multiple calls of the TicTacToe class to itself as opposed to multiple calls from the UI class as shown below:
+
+![tictactoe strategy](img/tictactoe_unfacade.png)
 
 
-# Tic-tac-toe Strategy Code Structure
+# Tic-tac-toe Facade Code Structure
 Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game of TicTacToe in phases.
 ![](img/phases.PNG)
 
