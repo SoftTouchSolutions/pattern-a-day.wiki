@@ -22,7 +22,7 @@ The purpose of the facade design is to simplify a complex interface.
 
 A simple application of the TicTacToe is seen in some of the code refactoring within the code revision system.  In this revision, the subsystem consists of one class which is the TicTacToe class.  Notice there was a shift from gameLoop() to gamePlay() from day 0 to day 1 of the series.  The gamePlay() which replaced the gameLoop() function is used as a simple interface for the UIClient calling class.  Here rather than using multiple calls to the TicTacToe class which comprise the complex interface, we simplify it by creating the gamePlay() which makes all the calls and returns the right data. 
 
-![tictactoe strategy](img/tictactoe_strategy.png)
+![tictactoe strategy](img/tictactoe_facade.png)
 
 In the above image, the context class is the UIContext, the GameStrategy is used in the user interface class of a flutter application.
 
