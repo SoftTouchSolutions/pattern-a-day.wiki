@@ -48,7 +48,7 @@ class TicTacToeGame  {
 }
 ```
 
-The above code structure shows game play making calles two internal methods which is fine in this case.  In other cases it may make calls to several related classes.
+The above code structure shows game play making calles three internal methods within the TicTacToeGame class which is fine in this case.  In other cases there may be calls to several related classes.
 
 
 
