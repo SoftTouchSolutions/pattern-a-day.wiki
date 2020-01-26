@@ -6,7 +6,7 @@ Welcome to day two in the series 23-Days-in-patterns.  In this series the TicTac
 
 # What is the facade pattern?
 
-The Facade pattern provides a consistent interface to a rather complex set of interfaces usually of a sub-system consisting of relatational parts.
+The Facade pattern provides a consistent interface to a rather complex set of interfaces usually of a sub-system consisting of relational components.
 
 
 # Facade Pattern UML
@@ -28,7 +28,7 @@ In the above image, We see multiple calls of the TicTacToe class to itself as op
 
 
 # Tic-tac-toe Facade Code Structure
-The code structure below shows game play making calles three internal methods within the TicTacToeGame class which is fine in this case.  In other cases there may be calls to several related classes.
+The code structure below shows game play making calls to three internal methods within the TicTacToeGame class which is fine in this case.  In other cases there may be calls to several related classes.
 
 
 ```lang:dart
