@@ -6,25 +6,17 @@ Welcome to day two in the series 23-Days-in-patterns.  In this series the TicTac
 
 # What is the facade pattern?
 
-The strategy pattern has been defined as encapsulating elements of an algorithm into a class.  Or the encapsulation of a family of algorithms, such that they can be interchangeable and independent from clients that use them.
+The Facade pattern provides a consistent interface to a rather complex set of interfaces usually of a sub-system consisting of relatational parts.
 
 
 # Facade Pattern UML
-![Strategy Pattern](img/strategy_uml.png)
+![Strategy Pattern](img/facade_uml.png)
 
 # Participating Structure
 
-The Strategy patterns includes
-1. Strategy is the interface to be implemented by all ConcreteStrategy algorithms. 
-2. ConcreteStrategy Various concrete algorithms supporting the general interface
-3. Context: This object is configured with a ConcreteStrategy object and maintains a reference to a Strategy object.  It
-may also define an interface that lets Strategy access its data.
+The participants in this pattern are the Facade and the Subsystem which my involve multiple classes.
 
 # Tic-tac-toe Intent and Motivation
-
-The strategy pattern, from the definition, helps to separate algorithms from clients that use them. This is a service-oriented architecture and separation of concerns.  Within the SOLID framework the term Single Responsibility Principle (SRP). 
-
-Strategy, however, goes a step further by defining an interface for dependency injection for the family of algorithms separated from their calling classes and in likewise the calling clients may facilitate cohesion by defining a data access interface.
 
 To apply the strategy pattern to our game, make the strategy  to be Game.  The algorithm interface is the game-loop because most if not all games will consist of this process.  This has now succesfully abstracted a family of algorithms (game) and the concrete strategy (TicTacToe).  This algorithm can now be called from a user interface client.
 
