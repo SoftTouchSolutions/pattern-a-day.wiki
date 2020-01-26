@@ -170,19 +170,8 @@ class TicTacToeGame {
 
 void main() {
 
-//   var ttt=new TicTacToe();
-//   ttt.gameState = ['O', '-', 'X', 'X', 'O', 'X', '-', 'X', 'O'];
-//   ttt.printState();
-//   print(ttt.isBoardFilled());
-//   ttt.getNextState();
-//   ttt.printState();
-//   print(ttt.isBoardFilled());
-//   ttt.getNextState();
-//   ttt.printState();
-//   print(ttt.isBoardFilled());
  TicTacToe.gameLoop();
 }
-
 
 import 'package:tictactoe/TicTacToe.dart';
 import 'package:flutter/material.dart';

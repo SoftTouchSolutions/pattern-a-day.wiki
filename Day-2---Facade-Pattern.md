@@ -18,13 +18,14 @@ The participants in this pattern are the Facade and the Subsystem which my invol
 
 # Tic-tac-toe Intent and Motivation
 
-To apply the strategy pattern to our game, make the strategy  to be Game.  The algorithm interface is the game-loop because most if not all games will consist of this process.  This has now succesfully abstracted a family of algorithms (game) and the concrete strategy (TicTacToe).  This algorithm can now be called from a user interface client.
+The purpose of the facade design is to simplify a complex interface.
+
+A simple application of the TicTacToe is seen in some of the code refactoring within the code revision system.  In this revision, the subsystem consists of one class which is the TicTacToe class.  Notice there was a shift from gameLoop() to gamePlay() from day 0 to day 1 of the series.  The gamePlay() which replaced the gameLoop() function is used as a simple interface for the UIClient calling class.  Here rather than using multiple calls to the TicTacToe class which comprise the complex interface, we simplify it by creating the gamePlay() which makes all the calls and returns the right data. 
 
 ![tictactoe strategy](img/tictactoe_strategy.png)
 
 In the above image, the context class is the UIContext, the GameStrategy is used in the user interface class of a flutter application.
 
-Also note that in the above illustration.  Only one strategy is implemented.  In later patterns, we will be adding to the list of implementing game strategies. However, in we use the above concrete strategy as our default starting concrete strategy of the strategy pattern implementation.
 
 # Tic-tac-toe Strategy Code Structure
 Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game of TicTacToe in phases.
@@ -154,16 +155,6 @@ class TicTacToeGame {
 
 void main() {
 
-//   var ttt=new TicTacToe();
-//   ttt.gameState = ['O', '-', 'X', 'X', 'O', 'X', '-', 'X', 'O'];
-//   ttt.printState();
-//   print(ttt.isBoardFilled());
-//   ttt.getNextState();
-//   ttt.printState();
-//   print(ttt.isBoardFilled());
-//   ttt.getNextState();
-//   ttt.printState();
-//   print(ttt.isBoardFilled());
  TicTacToe.gameLoop();
 }
 
