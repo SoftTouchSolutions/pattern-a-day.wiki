@@ -9,7 +9,7 @@ Welcome to day two in the series 23-Days-in-patterns.  In this series the TicTac
 The observer pattern simulates a publisher-subscriber system where multiple subscriber objects register to a publisher object and for each publication by the publisher all subscribers are notified and can therefore perform multiple actions per subscriber.
 
 # Observer Pattern UML
-![Strategy Pattern](img/observer_uml.png)
+![Observer Pattern](img/observer_uml.png)
 
 # Participating Structure
 
