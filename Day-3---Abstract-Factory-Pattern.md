@@ -9,7 +9,7 @@ Welcome to day three in the series 23-Days-in-patterns.  In this series the TicT
 The observer pattern simulates a publisher-subscriber system where multiple subscriber objects register to a publisher object and for each publication by the publisher all subscribers are notified and can therefore perform multiple actions per subscriber.
 
 # Abstract Factory Pattern UML - TODO
-![Observer Pattern](img/observer_uml.png)
+![Observer Pattern](img/uiworkflow.png)
 
 # Participating Structure - TODO
 
@@ -19,7 +19,7 @@ The participants in this pattern are the Facade and the Subsystem which my invol
 
 The purpose of the facade design is to simplify a complex interface.  A simple application of the TicTacToe is seen in some of the code refactoring within the code revision system.  In this revision, the subsystem consists of one class which is the TicTacToe class.  Notice there was a shift from gameLoop() to gamePlay() from day 0 to day 1 of this series.  The gamePlay() which replaced the gameLoop() function is used as a simple interface for the UIClient calling class.  Here rather than using multiple calls to the TicTacToe class which comprise the complex interface, we refactor the code, removing the game logic from the user interface (ui) class by creating the gamePlay() method within the TicTacToe class which makes all the calls and returns the correct data. 
 
-![tictactoe strategy](img/tictactoe_facade.png)
+![tictactoe strategy](img/tictactoe_abstract_simple.png)
 
 In the above image, We see multiple calls of the TicTacToe class to itself as opposed to multiple calls from the UI class as shown below:
 
