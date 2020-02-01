@@ -9,7 +9,7 @@ Welcome to day three in the series 23-Days-in-patterns.  In this series the TicT
 The observer pattern simulates a publisher-subscriber system where multiple subscriber objects register to a publisher object and for each publication by the publisher all subscribers are notified and can therefore perform multiple actions per subscriber.
 
 # Abstract Factory Pattern UML - TODO
-![Observer Pattern](img/uiworkflow.png)
+![Observer Pattern](img/uiworkflow.jpeg)
 
 # Participating Structure - TODO
 
