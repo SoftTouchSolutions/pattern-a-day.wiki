@@ -79,7 +79,7 @@ The above two assumptions are not applicable to the zero-player game which does 
 ![alt_text](img/phases.PNG "image_tooltip")
 
 1. Phase 1  → 0-player prototype: Computer versus computer no GUI
-2. Phase 2 → 1-player prototype: Computer versus human no GUI
+2. Phase 2 → 0-player prototype: Computer versus computer with GUI
 3. Phase 3 → 1-player prototype: Computer versus human with GUI
 
 ## Game Logic
