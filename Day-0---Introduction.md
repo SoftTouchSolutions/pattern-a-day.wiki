@@ -67,7 +67,7 @@ Note that for the zero-player prototype, there will be two-different prototypes.
 
 ## Determining scope
 
-A useful tool for software engineers is to determine the exact features of the application they wish to implement and do no further, at least for the current iteration of the product.  According to Einstein, a concept should be made as simple as possible and no simpler.  Accordingly, we make the following game constraints:
+A useful tool for software engineers is to determine the exact features of the application they wish to implement and do no further, at least for the current iteration of the product.  According to Einstein, "a concept should be made as simple as possible but no simpler".  Accordingly, we make the following game constraints:
 
 1. Although tic-tac-toe is a two player game where one player plays against the other, we shall limit our design to either a zero-player game (where the computer plays against itself) or a one-player game where one player competes against the computer.
 2. Next, let us make the user happy by not introducing intelligence into the game play of the computer.  Therefore the computer simply plays the game using random guesses rather than tactical game-play.
