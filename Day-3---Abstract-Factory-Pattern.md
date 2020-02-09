@@ -6,7 +6,7 @@ Welcome to day three in the series 23-Days-in-patterns.  In this series the TicT
 
 # What is the Abstract Factory pattern?
 
-In today's episode the Abstract Factory method is used to design a mini User Interface (UI) framework. The Abstract Factory pattern is a software design method to specify families of related classes.  So for each family the classes are related, they may have slight differences from family to family but the rules of engagement as defined in the class interface is consistent.
+In today's episode, the Abstract Factory method is used to design a mini User Interface (UI) framework. The Abstract Factory pattern is a software design method used to specify families of related classes.  So for each family the classes are related, they may have slight differences from family to family but the rules of engagement as defined in the class interface is consistent.
 
 # Abstract Factory Pattern UML - TODO
 ![Tictactoe UI workflow](img/uiworkflow.jpeg)
@@ -55,8 +55,98 @@ class TicTacToeGame  {
 
 # Tic-tac-toe Application -TODO
 
-Below is the git diff between the two revisions containing the unfacade and facade changes.
+Below is the implementation of the  FlutterTicTacToeUI factory and FlutterTicTacToeBoard classes which respectively implement the abstract ITicTacToeUIFactory and ITicTacToeBoard classes.
 
-![facade diff](img/facade_diff.png)
+```lang:dart
 
-We realise just how readable and simplified the facade pattern can make your code when you compare the difference between the facade on the right and unfacade code on the left.
+
+class FlutterTicTacToeUI implements ITicTacToeUIFactory {
+  @override
+  ITicTacToeBoard getBoard(TicTacToeGame tictactoe){
+    return new FlutterTicTacToeBoard(tictactoe);
+  }
+}
+
+
+class FlutterTicTacToeBoard implements ITicTacToeBoard{
+  TicTacToeGame _tictactoe;
+  FlutterTicTacToeBoardSpace _space;
+
+  FlutterTicTacToeBoard(TicTacToeGame tictactoe) { 
+    this._tictactoe=tictactoe;
+    this._space=this.getBoardSpace(); 
+  }
+
+  @override
+  ITicTacToeBoardSpace getBoardSpace(){
+    return new FlutterTicTacToeBoardSpace(this._tictactoe);
+  }
+
+  @override
+  Widget render(){
+    return Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+            Container(
+              child: Center(child: Text('${this._tictactoe.winner}',
+                      style: TextStyle(fontSize: 45),
+                      textAlign: TextAlign.center,
+                    ),)
+            ),
+            for (var x in [0,1,2])
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  for(var y in [0,1,2])
+                    this._space.render(x*3+y)
+                ],
+              )
+          ],
+    );
+
+  }
+}
+
+```
+We also realise the ITicTacToeBoardSpace in flutter using the FlutterTicTacToeBoarSpace class.
+
+```lang:dart
+
+
+import 'package:flutter/material.dart';
+import 'package:tictactoe/TicTacToeGame.dart';
+
+import 'package:tictactoe/design_patterns/abstract_factory/BoardSpace/ITicTacToeBoardSpace.dart';
+
+
+class FlutterTicTacToeBoardSpace implements ITicTacToeBoardSpace{
+
+  TicTacToeGame _tictactoe;
+  FlutterTicTacToeBoardSpace(TicTacToeGame tictactoe) { 
+    this._tictactoe=tictactoe; 
+  } 
+
+
+  @override
+  Widget render(int idx){
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white, 
+        border: Border.all(
+          color: Colors.black,
+          width: 1,
+        ),
+        borderRadius: BorderRadius.circular(6)
+      ),
+      margin: const EdgeInsets.all(3),
+      width: 50,
+      child: Center(child: Text('${_tictactoe.gameState[idx]}',
+        style: TextStyle(fontSize: 45),
+        textAlign: TextAlign.center,
+      ),)
+    );
+
+  }
+}
+```
