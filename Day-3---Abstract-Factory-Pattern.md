@@ -13,11 +13,15 @@ In today's episode, the Abstract Factory method is used to design a mini User In
 
 # Participating Structure
 
-The participants in this pattern are the Facade and the Subsystem which my involve multiple classes.
+The Abstract Factory interface specifies the rules of engagement for participating family of classes.  Each Concrete family creates objects according the the specification.  The objects themselves are specified from abstractions which may be realised in various adapation. 
 
-# Intent and Tic-tac-toe Motivation - TODO
+This gives rise to the Abstract factory which is realised with various concrete factories.  Each factory has abstract products with each abstract product having respective concrete realisations.
 
-The purpose of the Facade design is to simplify a complex interface.  A simple application of the TicTacToe is seen in some of the code refactoring within the code revision system.  In this revision, the subsystem consists of one class which is the TicTacToe class.  Notice there was a shift from gameLoop() to gamePlay() from day 0 to day 1 of this series.  The gamePlay() which replaced the gameLoop() function is used as a simple interface for the UIClient calling class.  Here rather than using multiple calls to the TicTacToe class which comprise the complex interface, we refactor the code, removing the game logic from the user interface (ui) class by creating the gamePlay() method within the TicTacToe class which makes all the calls and returns the correct data. 
+# Intent and Tic-tac-toe Motivation 
+
+In today's workshop, we define a UI abstract factory.  With this pattern,alternatively called kit pattern, we specify a contract for creating the TicTacToe board.
+
+The four part series will involve the specification of the TicTacToe Board, the TicTacToe Board spaces and finally, the game interactions.
 
 ![tictactoe strategy](img/tictactoe_abstract_simple.png)
 
