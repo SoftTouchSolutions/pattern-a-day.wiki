@@ -8,56 +8,68 @@ Welcome to day three in the series 23-Days-in-patterns.  In this series the TicT
 
 In today's episode, the Abstract Factory method is used to design a mini User Interface (UI) framework. The Abstract Factory pattern is a software design method used to specify families of related classes.  So for each family the classes are related. They may have slight differences in behaviour from family to family but the rules of engagement as defined in the Abstract Factory interface remains the same.
 
-# Abstract Factory Pattern UML - TODO
+# Abstract Factory Pattern UML 
 ![Tictactoe UI workflow](img/abstract_factory_uml.png)
 
 # Participating Structure
 
 The Abstract Factory interface specifies the rules of engagement for participating family of classes.  Each Concrete family creates objects according the the specification.  The objects themselves are specified from abstractions which may be realised in various adapation. 
 
-This gives rise to the Abstract factory which is realised with various concrete factories.  Each factory has abstract products with each abstract product having respective concrete realisations.
+This gives rise to the Abstract factory being realised with various concrete factories.  Each concrete factory having abstract products with each abstract product having respective concrete realisations.
 
 # Intent and Tic-tac-toe Motivation 
 
 In today's workshop, we define a UI abstract factory.  With this pattern,alternatively called kit pattern, we specify a contract for creating the TicTacToe board.
 
-The four part series will involve the specification of the TicTacToe Board, the TicTacToe Board spaces and finally, the game interactions.  In this first part, we focus on the Board and board spaces specification using the Abstract Factory and Builder pattern.  Our implementation in Abstract Factory is detailed in today's workshop and in Day 4, we elaborate on the builder pattern.  The workflow for the TicTacToe User Interface (UI), is given in the illustration below.
+The four part series will involve the specification of the TicTacToe Board, the TicTacToe Board spaces and finally, the game interactions.  In this first part, we focus on two products of the TicTacToe UI Abstract Factory, the Board and board spaces.  The implementation in Abstract Factory is detailed in today's workshop and in Day 4, we elaborate on the Builder pattern's involvement of the first two TicTacTe UI Abstract Factory products.  The workflow for the TicTacToe User Interface (UI), is given in the illustration below.
+
+![tictactoe strategy](img/uiworkflow.PNG)
+
+It was satisfying to see that the TicTacToe game logic can be abstracted and therefore recoded in other languages in a consistent way.  This feature, however, could not be said about the TicTacToe User Interface code. 
+
+The micro UI-Framework designed just for the TicTacToe game shows that using the Abstract Factory pattern one can implement a ‘TicTacToe Kit’ in different languages. Here is the Abstract Factory design specification:
 
 ![tictactoe strategy](img/tictactoe_abstract_simple.png)
 
-In the above image, We see multiple calls of the TicTacToe class to itself as opposed to multiple calls from the UI class as shown below:
+We show TicTacToe UI Factories for Flutter, DotNetCurses and RustCurses, however we can add an arbitrary number of factories using the same principle.  So for example I may decide to implement a DotNetBlazor instead of RustCurses.
 
-![tictactoe strategy](img/tictactoe_unfacade.png)
+# Tic-tac-toe Abstract Factory Code Structure 
+There are four products produced by the TicTacToe.
+1. ITicTacToeBoard
+2. ITicTacToeBoardSpace
+4. ITicTacToeUserInput
+4. ITicTacToeInputAction
 
-We also show the client making only a single call to the Facade rather than getting bogged down with game logic details.
+The UML realisation above shows only the first two products, however, at the end of the mini-series, we implement all the products for the complete mini UI factory.
 
-# Tic-tac-toe Abstract Factory Code Structure - TODO
-The code structure below shows game play making calls to three internal methods within the TicTacToeGame class which is fine in this case.  In other cases there may be calls to several related classes.
+We use a regular abstract factory for the Board while superimposing a regular factory for the Board space which we elaborate more in the next episode. However, we treat it as an abstract factory product in today's blog.  Just note however that whereas a regular BoardSpace product would have been declared in the Abstract Factory interface, here it is specified as a subclass of the ITicTacToeBoard abstract product. Therefore we have the following implementations
+1. The UI Abstract Factory:  ITicTacToeUIFactory
+2. The The Flutter concrete factory: FlutterTicTacToUI
+3. The abstract TicTacToe board interface: ITicTacToeBoard
+4. The abstract TicTacToe board space interface: ITicTacToeBoardSpace
+5. The concrete Flutter TicTacToe board: FlutterTicTacToeBoard and
+6. The concrete Flutter TicTacToe board space: FlutterTictacToeBoardSpace
 
+With these realisations, the abstract factory pattern begins to emerge and we see just how elegant and simple the design is.  Below are the contract specifications and in the next section we show the realisations.
 
 ```lang:dart
- class UIClient {
-     ...
-    setState(() {
-      _tictactoe.gamePlay();
-    });
-    ...
+
+abstract class ITicTacToeUIFactory {
+  ITicTacToeBoard getBoard(TicTacToeGame tictactoe);
 }
 
-class TicTacToeGame  {
-    ...
-  @override
-  void gamePlay(){
-    if(this.isWinState()||this.isBoardFilled())this.reset();
-      this.getNextState();
-  }
+abstract class ITicTacToeBoard {
+  ITicTacToeBoardSpace getBoardSpace();
+  Widget render();
 }
+
+abstract class ITicTacToeBoardSpace {
+  Widget render(int space);
+}
+
 ```
 
-
-
-
-# Tic-tac-toe Application -TODO
+# Tic-tac-toe Application
 
 Below is the implementation of the  FlutterTicTacToeUI factory and FlutterTicTacToeBoard classes which respectively implement the abstract ITicTacToeUIFactory and ITicTacToeBoard classes.
 
@@ -154,3 +166,6 @@ class FlutterTicTacToeBoardSpace implements ITicTacToeBoardSpace{
   }
 }
 ```
+
+In the above implementation we clearly separate the concerns when mapping out our mini UI elements as evidenced in the four products of the mini UI kit. Also we see that we are able to add a little more styling on the game board space without having to violate the "Don't Repeat Yourself" (DRY) principle of coding.  The game now improves by becoming more elegant as shown in the diagram below showing the previous and current revisions of the game output. The previous revision on the left and the current revision on the right.
+![](img/absf_changes.PNG)
