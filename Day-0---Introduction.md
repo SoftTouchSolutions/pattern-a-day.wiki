@@ -6,9 +6,9 @@ Welcome to this workshop where we use a board game to attempt to breakdown softw
 
 ## What is a software design pattern?
 
-Simply put, a software design pattern is a common solution being applied to a class of software design problems.  Imagine an engineer goes to work with a toolbox just to be geeky let's call this his or her tool chest. When an engineer sees a nail, they reach into their tool chest for a hammer.  When they see a screw, they go for the appropriate screwdriver and when they see a nut, they go for the appropriate spanner.  In other words using the appropriate tool for the different use-cases.  This is an Engineering pattern, to use the exact tool in order to have the desired outcome.  Software engineering in this regard, is exactly the same.  Every software problem consists of various units and the way in which they units compose the solution may follow certain patterns which can be reused when a similar situation presents itself.  These patterns become tools in the software engineers tool chest.  This is the approach this workshop is going to take.
+Simply put, a software design pattern is a common solution being applied to a class of software design problems.  Imagine an engineer goes to work with a toolbox just to be geeky let's call this his or her tool chest. When an engineer sees a nail, they reach into their tool chest for a hammer.  When they see a screw, they go for the appropriate screwdriver and when they see a nut, they go for an appropriate spanner.  In other words, using the appropriate tool for the different use-cases.  This is an Engineering pattern, to use the exact tool in order to have the desired outcome.  Software engineering in this regard, is exactly the same.  Every software problem consists of various units and the way in which Software developers compose building blocks of unique solutions to problems also follow certain patterns which can be reused when a similar situation presents itself.  These patterns become tools in the software engineers tool chest.  This is the approach this workshop is going to take.
 
-In addition, we will also apply rapid prototyping and incremental design patterns.  And while these are not formal members of the core design pattern tools we shall consider, we reapply the design pattern methodology to these programming styles such that while we are using an actual product to illustrate design patterns, we begin with a minimum viable product (MVP).  The minimum viable product or MVP, is a prototype of the final product that meets the minimum requirements of the final product.  From the MVP, we continue to incrementally refactor the product taking into consideration various scenarios and refactoring our code with an appropriate design pattern until all the design patterns have been exhausted.
+In this introduction and throughout the series, we will also apply rapid prototyping and incremental design patterns.  While these are not formal members of the core design pattern tools we shall consider, we reapply the design pattern terminology to these programming styles such that while we are using an actual product to illustrate design patterns, we begin with a minimum viable product (MVP).  The minimum viable product or MVP, is a prototype of the final product that meets the minimum requirements of the final product.  From the MVP, we continue to incrementally refactor the product taking into consideration various scenarios and refactoring our code with an appropriate design pattern until all the design patterns have been exhausted.
 
 In this workshop we focus on what can be referred to as the 23-core design patterns as defined by the “gang-of-four” in the software design patterns book.  By core, we are simply stating that they are core to object-oriented programming (OOP) and largely identify and attempt to fill in lapses in the object-oriented paradigm (OOP) while at the same time extending core-OOP by attempting to give the overall design a robust structure.
 
@@ -45,7 +45,7 @@ So let’s dive in.  Here’s the catalogue of 23 design patterns to be consider
     1. Prototype: copy fully initialised objects based on particular object states
     1. Singleton: A class of which only a single instance can exist
 
-Before we dive into the game we develop along side the design pattern concepts, this workshop which is based on the works of the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also make use of the Microsoft.NET implementations from which our list above was summarised [here](https://www.dofactory.com/net/design-patterns). We will also use this web resource as a primary reference for this workshop.
+Before we dive into the game we develop along side the design pattern concepts, this workshop which is based on the works of the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1),  It is worthy to also note that the Microsoft.NET implementations from which our list above was summarised [here](https://www.dofactory.com/net/design-patterns) and this web resource will serve as the primary reference for this workshop.
 
 
 # Project structure
@@ -67,7 +67,7 @@ Note that for the zero-player prototype, there will be two-different prototypes.
 
 ## Determining scope
 
-A useful tool for software engineers is to determine the exact features of the application they wish to implement and do no further, at least for the current iteration of the product.  According to Einstein, a concept should be made as simple as possible and no simpler.  Accordingly, we make the following game constraints:
+A useful tool for software engineers is to determine the exact features of the application they wish to implement and do no further, at least for the current iteration of the product.  According to Einstein, "a concept should be made as simple as possible but no simpler".  Accordingly, we make the following game constraints:
 
 1. Although tic-tac-toe is a two player game where one player plays against the other, we shall limit our design to either a zero-player game (where the computer plays against itself) or a one-player game where one player competes against the computer.
 2. Next, let us make the user happy by not introducing intelligence into the game play of the computer.  Therefore the computer simply plays the game using random guesses rather than tactical game-play.
@@ -79,7 +79,7 @@ The above two assumptions are not applicable to the zero-player game which does 
 ![alt_text](img/phases.PNG "image_tooltip")
 
 1. Phase 1  → 0-player prototype: Computer versus computer no GUI
-2. Phase 2 → 1-player prototype: Computer versus human no GUI
+2. Phase 2 → 0-player prototype: Computer versus computer with GUI
 3. Phase 3 → 1-player prototype: Computer versus human with GUI
 
 ## Game Logic
