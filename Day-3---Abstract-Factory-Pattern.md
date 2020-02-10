@@ -31,7 +31,7 @@ The micro UI-Framework designed just for the TicTacToe game shows that using the
 
 ![tictactoe strategy](img/tictactoe_abstract_simple.png)
 
-We show TicTacToe UI Factories for Flutter, DotNetCurses and RustCurses, however we can add an arbitrary number of factories using the same principle.  So for example I may decide to implement a DotNetBlazor instead of RustCurses.  So these various implementation represent the families of the TicTacToe UI abstract factory.
+We show TicTacToe UI Factories for Flutter, DotNetCurses and RustCurses, however we can add an arbitrary number of factories using the same principle.  So for example I may decide to implement a DotNetBlazor instead of RustCurses.  So these various implementations represent the families of the TicTacToe UI abstract factory.
 
 # Tic-tac-toe Abstract Factory Code Structure 
 There are four products produced by the TicTacToe mini UI Abstract Factory.
