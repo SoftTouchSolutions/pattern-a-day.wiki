@@ -125,7 +125,7 @@ class FlutterTicTacToeBoard implements ITicTacToeBoard{
 }
 
 ```
-We also realise the ITicTacToeBoardSpace in flutter using the FlutterTicTacToeBoarSpace class.  Please observe that these two realisations are reusing of the TicTacToeGame engine object we created in the beginning of the series in [Day 0](Day-0---Introduction.md) and [Day 1](Day-1---Strategy-Pttern.md)
+We also realise the ITicTacToeBoardSpace in flutter using the FlutterTicTacToeBoarSpace class.  Please observe that these two realisations are reusing of the TicTacToeGame engine object we created in the beginning of the series in [Day 0](Day-0---Introduction.md) and [Day 1](Day-1---Strategy-Pttern.md).
 
 ```lang:dart
 
