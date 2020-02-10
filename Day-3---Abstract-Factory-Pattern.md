@@ -44,7 +44,7 @@ The UML realisation above shows only the first two products, however, at the end
 
 We use an Abstract Factory for the Board while superimposing a Builder pattern for the Board Space which we explore in-depth in the next episode. However, we treat the abstract factory aspect of the product in today's blog.  Just note however that whereas a regular BoardSpace product would have been declared in the Abstract Factory interface, here it is specified as a subclass of the ITicTacToeBoard abstract product. We therefore have the following implementation
 1. The UI Abstract Factory:  ITicTacToeUIFactory
-2. The The Flutter concrete factory: FlutterTicTacToUI
+2. The Flutter concrete factory: FlutterTicTacToUI
 3. The abstract TicTacToe board interface: ITicTacToeBoard
 4. The abstract TicTacToe board space interface: ITicTacToeBoardSpace
 5. The concrete Flutter TicTacToe board: FlutterTicTacToeBoard and
