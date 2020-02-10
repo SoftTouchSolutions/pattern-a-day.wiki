@@ -6,7 +6,7 @@ Welcome to day three in the series 23-Days-in-patterns.  In this series the TicT
 
 # What is the Abstract Factory pattern?
 
-In today's episode, the Abstract Factory method is used to design a mini User Interface (UI) framework. The Abstract Factory pattern is a software design method used to specify families of related classes.  So for each family the resulting classes are related to each other. They may have slight differences in behaviour from family to family but the rules of engagement as defined in the Abstract Factory interface remains the same.
+In today's episode, the Abstract Factory method is used to design a mini User Interface (UI) framework. The Abstract Factory pattern is a software design method used to specify families of related classes.  So for each family the resulting classes are related to one another. They may have  differences in behaviours and implementations from family to family but the rules of engagement as defined in the Abstract Factory interface remains the same.
 
 # Abstract Factory Pattern UML 
 ![Tictactoe UI workflow](img/abstract_factory_uml.png)
