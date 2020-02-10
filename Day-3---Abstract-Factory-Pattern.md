@@ -69,6 +69,8 @@ abstract class ITicTacToeBoardSpace {
 
 ```
 
+The render method contained in the two product contracts represent family-specific realisations.  For the first family (the flutter realisation), they are being realised using flutter-specific widget code.
+
 # Tic-tac-toe Application
 
 Below is the implementation of the  FlutterTicTacToeUI factory and FlutterTicTacToeBoard classes which respectively implement the abstract ITicTacToeUIFactory and ITicTacToeBoard classes.
