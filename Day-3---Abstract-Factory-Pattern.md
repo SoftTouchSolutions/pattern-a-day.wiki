@@ -21,7 +21,7 @@ This gives rise to the Abstract factory being realised with various concrete fac
 
 In today's workshop, we define a UI abstract factory.  With this pattern,alternatively called kit pattern, we specify a contract for creating the TicTacToe board.
 
-The four part series will involve the specification of the TicTacToe Board, the TicTacToe Board spaces and finally, the game interactions.  In this first part, we focus on two products of the TicTacToe UI Abstract Factory, the Board and board spaces.  The implementation in Abstract Factory is detailed in today's workshop and in Day 4, we elaborate on the Builder pattern's involvement of the first two TicTacTe UI Abstract Factory products.  The workflow for the TicTacToe User Interface (UI), is given in the illustration below.
+The four part series will involve the specification of the TicTacToe Board, the TicTacToe Board spaces and finally, the game interactions.  In this first part, we focus on two products of the TicTacToe UI Abstract Factory, the Board and board spaces.  The implementation of Abstract Factory is detailed in today's workshop and in Day 4, we elaborate on the Builder pattern's involvement of the first two TicTacTe UI Abstract Factory products.  The workflow for the TicTacToe User Interface (UI), is given in the illustration below.
 
 ![tictactoe strategy](img/uiworkflow.PNG)
 
