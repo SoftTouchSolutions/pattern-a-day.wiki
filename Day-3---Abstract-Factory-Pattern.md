@@ -40,9 +40,9 @@ There are four products produced by the TicTacToe mini UI Abstract Factory.
 4. ITicTacToeUserInput
 4. ITicTacToeInputAction
 
-The UML realisation above shows only the first two products, however, at the end of the mini-series, we implement all the products for the complete mini UI abstract factory.
+The UML realisation above shows only the first two products, however, at the end of the mini-series, we implement all the products for the complete mini UI Abstract Factory.
 
-We use an abstract factory for the Board while superimposing a builder pattern for the Board space which we explore in-depth in the next episode. However, we treat the abstract factory aspect of the product in today's blog.  Just note however that whereas a regular BoardSpace product would have been declared in the Abstract Factory interface, here it is specified as a subclass of the ITicTacToeBoard abstract product. We therefore have the following implementation
+We use an Abstract Factory for the Board while superimposing a builder pattern for the Board space which we explore in-depth in the next episode. However, we treat the abstract factory aspect of the product in today's blog.  Just note however that whereas a regular BoardSpace product would have been declared in the Abstract Factory interface, here it is specified as a subclass of the ITicTacToeBoard abstract product. We therefore have the following implementation
 1. The UI Abstract Factory:  ITicTacToeUIFactory
 2. The The Flutter concrete factory: FlutterTicTacToUI
 3. The abstract TicTacToe board interface: ITicTacToeBoard
