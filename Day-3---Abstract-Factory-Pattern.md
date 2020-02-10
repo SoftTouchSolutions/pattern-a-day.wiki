@@ -13,7 +13,7 @@ In today's episode, the Abstract Factory method is used to design a mini User In
 
 # Participating Structure
 
-The Abstract Factory interface specifies the rules of engagement for participating family of classes.  Each Concrete family creates objects according the the specification.  The objects themselves are specified from abstractions which may be realised in various adapation. 
+The Abstract Factory interface specifies the rules of engagement for participating families of classes.  Each Concrete family creates objects according the the specification.  The objects themselves are specified from abstractions which may be realised in various adapation. 
 
 This gives rise to the Abstract factory being realised with various concrete factories.  Each concrete factory having abstract products with each abstract product having respective concrete realisations.
 
