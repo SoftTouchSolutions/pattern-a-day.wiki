@@ -27,7 +27,7 @@ The four part series will involve the specification of the TicTacToe Board, the 
 
 It was satisfying to see that the TicTacToe game logic can be abstracted and therefore recoded in other languages in a consistent way.  This feature, however, could not be said about the TicTacToe User Interface code. 
 
-The micro UI-Framework designed just for the TicTacToe game shows that using the Abstract Factory pattern one can implement a ‘TicTacToe Kit’ in different languages. Here is the Abstract Factory design specification:
+The micro UI-Framework designed just for the TicTacToe game shows that using the Abstract Factory pattern one can implement a ‘TicTacToe Kit’ in different languages. Here is the Abstract Factory design specification for the mini TicTacToe UI Framework:
 
 ![tictactoe strategy](img/tictactoe_abstract_simple.png)
 
