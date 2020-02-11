@@ -6,10 +6,10 @@ Welcome to day four in the series 23-Days-in-patterns.  In this series the TicTa
 
 # What is the Builder pattern? -TODO
 
-The Builder pattern simulates a publisher-subscriber system where multiple subscriber objects register to a publisher object and for each publication by the publisher all subscribers are notified and can therefore perform multiple actions per subscriber.
+In the Builder pattern, The Builder object specifies a part-whole sub-system interface for individual parts making up sub-systems of the whole such that those parts can vary independently at the point creation of the implementing Concrete Builders.
 
 # Builder Pattern UML
-![Builder Pattern](img/observer_uml.png)
+![Builder Pattern](img/builder_uml.png)
 
 # Participating Structure - TODO
 
@@ -49,8 +49,6 @@ class TicTacToeGame  {
   }
 }
 ```
-
-
 
 
 # Tic-tac-toe Application - TODO
