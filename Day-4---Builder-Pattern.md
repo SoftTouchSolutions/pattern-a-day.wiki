@@ -4,7 +4,7 @@
 
 Welcome to day four in the series 23-Days-in-patterns.  In this series the TicTacToe game is used to break down 23 core design patterns defined in the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also make use of the [dofactory.com](https://www.dofactory.com/net/design-patterns) implementations from which the designed patterns are summarised.  Today we consider the Builder pattern.
 
-# What is the Builder pattern? -TODO
+# What is the Builder pattern?
 
 In the Builder pattern, The Builder object specifies a part-whole sub-system interface for individual parts making up sub-systems of the whole such that those parts can vary independently at the point creation of the implementing Concrete Builders.
 
