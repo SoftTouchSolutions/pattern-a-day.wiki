@@ -366,6 +366,6 @@ class _MyHomePageState extends State<MyHomePage> {
 
 ```
 
-## [Flutter Implementation](https://apps.softtouchsolutions.net/apps/flutter/tictactoe)
+## [Flutter Implementation](http://apps.softtouchsolutions.net/apps/flutter/tictactoe)
 [](https://github.com/SoftTouchSolutions/pattern-a-day/tree/master/dart_flutter/tictactoe)
 
