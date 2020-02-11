@@ -27,14 +27,14 @@ The four part series will involve the specification of the TicTacToe Board, the 
 
 It was satisfying to see that the TicTacToe game logic can be abstracted and therefore recoded in other languages in a consistent way.  This feature, however, could not be said about the TicTacToe User Interface code. 
 
-The micro UI-Framework designed just for the TicTacToe game shows that using the Abstract Factory pattern one can implement a ‘TicTacToe Kit’ in different languages. Here is the Abstract Factory design specification for the mini TicTacToe UI Framework:
+The micro UI-Framework designed just for the TicTacToe game shows that using the Abstract Factory pattern one can implement a ‘mini TicTacToe Kit’ in different languages. Here is the Abstract Factory design specification for the mini TicTacToe UI Framework:
 
 ![tictactoe strategy](img/tictactoe_abstract_simple.png)
 
 We show TicTacToe UI Factories for Flutter, DotNetCurses and RustCurses, however we can add an arbitrary number of factories using the same principle.  So for example I may decide to implement a DotNetBlazor instead of RustCurses.  So these various implementations represent the families of the TicTacToe UI abstract factory.
 
 # Tic-tac-toe Abstract Factory Code Structure 
-There are four products produced by the TicTacToe mini UI Abstract Factory.
+There are four products created by the TicTacToe mini UI Abstract Factory.
 1. ITicTacToeBoard
 2. ITicTacToeBoardSpace
 4. ITicTacToeUserInput
@@ -42,7 +42,7 @@ There are four products produced by the TicTacToe mini UI Abstract Factory.
 
 The UML realisation above shows only the first two products, however, at the end of the mini-series, we implement all the products for the complete mini UI Abstract Factory.
 
-We use an Abstract Factory for the Board while superimposing a Builder pattern for the Board Space which we explore in-depth in the next episode. However, we treat the abstract factory aspect of the product in today's blog.  Just note however that whereas a regular BoardSpace product would have been declared in the Abstract Factory interface, here it is specified as a subclass of the ITicTacToeBoard abstract product. We therefore have the following implementation
+We use an Abstract Factory for the Board while superimposing a Builder pattern for the Board Space which we explore in-depth in the next episode. However, we treat the abstract factory aspect of the Board Space product in today's blog.  Just note however that whereas a regular BoardSpace product would have been declared in the Abstract Factory interface, here it is specified as a subclass of the ITicTacToeBoard abstract product. We now have the following implementation
 1. The UI Abstract Factory:  ITicTacToeUIFactory
 2. The Flutter concrete factory: FlutterTicTacToUI
 3. The abstract TicTacToe board interface: ITicTacToeBoard
@@ -50,7 +50,7 @@ We use an Abstract Factory for the Board while superimposing a Builder pattern f
 5. The concrete Flutter TicTacToe board: FlutterTicTacToeBoard and
 6. The concrete Flutter TicTacToe board space: FlutterTictacToeBoardSpace
 
-With these realisations, the abstract factory pattern begins to emerge and we see just how elegant and simple the design is.  Below are the contract specifications and in the next section we show the realisations.
+With these realisations, the Abstract Factory pattern begins to emerge and it can be seen just how elegant and simple the design is.  Below are the contract specifications and in the next section we show the realisations.
 
 ```lang:dart
 
@@ -75,8 +75,7 @@ The render method contained in the two product contracts represent family-specif
 
 Below is the implementation of the  FlutterTicTacToeUI factory and FlutterTicTacToeBoard classes which respectively implement the abstract ITicTacToeUIFactory and ITicTacToeBoard classes.
 
-```lang:dart
-
+```lang:dart.
 
 class FlutterTicTacToeUI implements ITicTacToeUIFactory {
   @override
