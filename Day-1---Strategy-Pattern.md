@@ -74,7 +74,7 @@ Recall the game logic:
 
 ![alt_text](img/23-Days0.png "image_tooltip")
 
-This logic we called gameLoop() in phase one is now replaced by gamePlay() method which is the interface of the game strategy. In addition to isBoardFilled(), getNextState() and checkState() , in phase 1, we added a private method _next(). In this phase we also add the method reset() and the member winstring.
+This logic we called gameLoop() in phase one is now replaced by gamePlay() method which is the interface of the game strategy. In addition to isBoardFilled(), getNextState() and checkState() , in phase 1, we added a private method _next(). In this phase we also add the method reset() and the member-string, winner.
 
 # Tic-tac-toe Application
 
