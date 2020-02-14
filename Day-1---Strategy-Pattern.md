@@ -38,7 +38,7 @@ To apply the strategy pattern to our game, make the strategy  to be Game.  The a
 
 ![tictactoe strategy](img/tictactoe_strategy.png)
 
-In the above image, the context class is the UIContext, the GameStrategy is used in the user interface class of a flutter application.
+In the above image, the context class is the UIContext. This is because the GameStrategy is used in the user interface class of a flutter application.
 
 Also note that in the above illustration.  Only one strategy is implemented.  In later patterns, we will be adding to the list of implementing game strategies. However, in we use the above concrete strategy as our default starting concrete strategy of the strategy pattern implementation.
 
