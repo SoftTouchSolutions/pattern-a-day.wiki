@@ -2,7 +2,7 @@
 
 # Introduction 
 
-Welcome to day four in the series 23-Days-in-patterns.  In this series the TicTacToe game is used to break down 23 core design patterns defined in the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also make use of the [dofactory.com](https://www.dofactory.com/net/design-patterns) implementations from which the designed patterns are summarised.  In this article we consider our first generative design pattern. However, our focus will be on the Builder pattern.
+Welcome to day four in the series 23-Days-in-patterns.  In this series the TicTacToe game is used to break down 23 core design patterns defined in the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also make use of the [dofactory.com](https://www.dofactory.com/net/design-patterns) implementations from which the designed patterns are summarised.  In this article, we consider our first generative design pattern. However, our focus will be on the Builder pattern.
 
 # What is the Builder pattern?
 
@@ -11,21 +11,23 @@ In the Builder pattern, The Builder object specifies a part-whole sub-system int
 # Builder Pattern UML
 ![Builder Pattern](img/builder_uml.png)
 
-# Participating Structure - TODO
+# Participating Structure
 
-The participants in this pattern are the Facade and the Subsystem which my involve multiple classes.
+The Abstract Builder specifies the products to be built while the Concrete Builders specifies how each constituting product is built. The Director calls Concrete Builders using the abstract Builder interface.  
 
-# Intent and Tic-tac-toe Motivation - TODO
+# Intent and Tic-tac-toe Motivation
 
-The purpose of the facade design is to simplify a complex interface.  A simple application of the TicTacToe is seen in some of the code refactoring within the code revision system.  In this revision, the subsystem consists of one class which is the TicTacToe class.  Notice there was a shift from gameLoop() to gamePlay() from day 0 to day 1 of this series.  The gamePlay() which replaced the gameLoop() function is used as a simple interface for the UIClient calling class.  Here rather than using multiple calls to the TicTacToe class which comprise the complex interface, we refactor the code, removing the game logic from the user interface (ui) class by creating the gamePlay() method within the TicTacToe class which makes all the calls and returns the correct data. 
+We pick-up right where we left off in [Day 3](Day-3---Abstract-Factory) (Abstract Factory Pattern) where we made slight enhancements to the User Interface by designing a mini UI-Kit.  The complete design looks like this
 
-![tictactoe strategy](img/tictactoe_facade.png)
+![tictactoe strategy](img/abstract_tictactoe.png)
 
-In the above image, We see multiple calls of the TicTacToe class to itself as opposed to multiple calls from the UI class as shown below:
+A generative pattern was formed by embedding the Builder Pattern within the Abstract Factory Pattern.  The result is that one of the products of the Abstract Factory UI kit we designed for the game of TicTacToe, namely, the ITicTacToeBoard interface is, in fact, an Abstract Builder and as such the  Concrete TicTacToeUI kits constitute the Director that will be calling Concrete Builders via the ITicTacToeBoard abstract Builder.
 
-![tictactoe strategy](img/tictactoe_unfacade.png)
+![tictactoe builder uml](img/tictactoe_builder.png)
 
-We also show the client making only a single call to the Facade rather than getting bogged down with game logic details.
+To further illustrate this concept, two Concrete TicTacToeBoard builder classes are implemented. Each of these concrete builders is an ITicTacToeBoard class and gives extra features to our UI kit Abstract Factory implemented [previously](Day-3---Abstract-Factory.md).  Note that because this is a generative design pattern each product of the concrete builder also follows the abstract factory regime and therefore has an abstract template to be followed by each Abstract Factory family.  We now have the above design.
+
+
 
 # Tic-tac-toe Builder Code Structure - TODO
 The code structure below shows game play making calls to three internal methods within the TicTacToeGame class which is fine in this case.  In other cases there may be calls to several related classes.
