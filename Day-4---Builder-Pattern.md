@@ -30,6 +30,8 @@ To further illustrate this concept, two Concrete TicTacToeBoard builder classes 
 
 The diagram shows how two different TicTacToe boards are created from the ITicTacToeBoard builder. The first FlutterTicTacToeBoard has both FlutterTicTacToeBoardSpace and FlutterTicTacToeBoardLine and the latter, FlutterTicTacToeGWBoard has only FlutterTicTacToeGWBoardSpaces.  The difference between the two is that while the former, FlutterTicTacToeBoard enhances the user interface by using a line to strike-through the winning board spaces, the latter FlutterTicTacToeGWBoard shows the winning spaces by giving them a different set of colours.
 
+![builder ui](img/builder_faces.png)
+
 # Tic-tac-toe Builder Code Structure
 Following from code in [Day 3]()
 
