@@ -23,10 +23,10 @@ We pick-up right where we left off in [Day 3](Day-3---Abstract-Factory) (Abstrac
 
 A generative pattern was formed by embedding the Builder Pattern within the Abstract Factory Pattern.  The result is that one of the products of the Abstract Factory UI kit we designed for the game of TicTacToe, namely, the ITicTacToeBoard interface is, in fact, an Abstract Builder and as such the  Concrete TicTacToeUI kits constitute the Director that will be calling Concrete Builders via the ITicTacToeBoard abstract Builder.
 
-![tictactoe builder uml](img/tictactoe_builder.png)
+![tictactoe builder uml](img/tictactoe_abstract_simple.png)
 
-To further illustrate this concept, two Concrete TicTacToeBoard builder classes are implemented. Each of these concrete builders is an ITicTacToeBoard class and gives extra features to our UI kit Abstract Factory implemented [previously](Day-3---Abstract-Factory.md).  Note that because this is a generative design pattern each product of the concrete builder also follows the abstract factory regime and therefore has an abstract template to be followed by each Abstract Factory family.  We now have the above design.
-
+To further illustrate this concept, two Concrete TicTacToeBoard builder classes are implemented. Each of these concrete builders is an ITicTacToeBoard class and gives extra features to our UI kit Abstract Factory implemented [previously](Day-3---Abstract-Factory.md).  Note that because this is a generative design pattern each product of the concrete builder also follows the abstract factory regime and therefore has an abstract template to be followed by each Abstract Factory family.  We now have the design below.
+![tictactoe builder](img/tictactoe_builder.png)
 
 
 # Tic-tac-toe Builder Code Structure - TODO
