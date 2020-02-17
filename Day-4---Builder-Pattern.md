@@ -28,6 +28,7 @@ A generative pattern was formed by embedding the Builder Pattern within the Abst
 To further illustrate this concept, two Concrete TicTacToeBoard builder classes are implemented. Each of these concrete builders is an ITicTacToeBoard class and gives extra features to our UI kit Abstract Factory implemented [previously](Day-3---Abstract-Factory.md).  Note that because this is a generative design pattern each product of the concrete builder also follows the abstract factory regime and therefore has an abstract template to be followed by each Abstract Factory family.  We now have the design below.
 ![tictactoe builder](img/tictactoe_builder.png)
 
+The diagram shows how two different TicTacToe boards are created from the ITicTacToeBoard builder. The first FlutterTicTacToeBoard has both FlutterTicTacToeBoardSpace and FlutterTicTacToeBoardLine and the latter, FlutterTicTacToeGWBoard has only FlutterTicTacToeGWBoardSpaces.  The difference between the two is that while the former, FlutterTicTacToeBoard enhances the user interface by using a line to strike-through the winning board spaces, the latter FlutterTicTacToeGWBoard shows the winning spaces by giving them a different set of colours.
 
 # Tic-tac-toe Builder Code Structure - TODO
 The code structure below shows game play making calls to three internal methods within the TicTacToeGame class which is fine in this case.  In other cases there may be calls to several related classes.
