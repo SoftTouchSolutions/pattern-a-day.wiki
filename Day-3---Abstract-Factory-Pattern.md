@@ -171,7 +171,7 @@ class FlutterTicTacToeBoardSpace implements ITicTacToeBoardSpace{
 In the above implementation we clearly separate the concerns when mapping out our mini UI elements as evidenced in the four products of the mini UI kit. Also we see that we are able to add a little more styling on the game board space without having to violate the "Don't Repeat Yourself" (DRY) principle of coding.  The game now improves by becoming more elegant as shown in the diagram below showing the previous and current revisions of the game output. The previous revision on the left and the current revision on the right.
 ![UI improvements](img/absf_changes.PNG)
 
-Finally observe that the code for the user interface in the main dart file is called with a single line of code.
+Finally observe that the code for the user interface in the main dart file is called using a single line of code.
 
 ```lang:dart
 ...
