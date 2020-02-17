@@ -28,38 +28,199 @@ A generative pattern was formed by embedding the Builder Pattern within the Abst
 To further illustrate this concept, two Concrete TicTacToeBoard builder classes are implemented. Each of these concrete builders is an ITicTacToeBoard class and gives extra features to our UI kit Abstract Factory implemented [previously](Day-3---Abstract-Factory-Pattern.md).  Note that because this is a generative design pattern each product of the concrete builder also follows the abstract factory regime and therefore has an abstract template to be followed by each Abstract Factory family.  We now have the design below.
 ![tictactoe builder](img/tictactoe_builder.png)
 
-The diagram shows how two different TicTacToe boards are created from the ITicTacToeBoard builder. The first FlutterTicTacToeBoard has both FlutterTicTacToeBoardSpace and FlutterTicTacToeBoardLine and the latter, FlutterTicTacToeGWBoard has only FlutterTicTacToeGWBoardSpaces.  The difference between the two is that while the former, FlutterTicTacToeBoard enhances the user interface by using a line to strike-through the winning board spaces, the latter FlutterTicTacToeGWBoard shows the winning spaces by giving them a different set of colours.
+The diagram shows how two different TicTacToe boards are created from the ITicTacToeBoard builder. The first FlutterTicTacToeBoard has both FlutterTicTacToeBoardSpace and FlutterTicTacToeBoardLine and the latter, FlutterTicTacToeGWBoard has only FlutterTicTacToeGWBoardSpaces.  
+
+The difference between the two is that while the former, FlutterTicTacToeBoard enhances the user interface by using a line to strike-through the winning board spaces, the latter FlutterTicTacToeGWBoard shows the winning spaces by giving them a different set of colours as shown below.
 
 ![builder ui](img/builder_faces.png)
 
 # Tic-tac-toe Builder Code Structure
-Following from code in [Day 3]()
+Following from code in [Day 3](Day-3---Abstract-Factory-Pattern.md) we add a ITicTacToeBoardLine interface and FlutterTicTacToeBoardLine realisation of the interface to render the winning strike line and add this as a part of the products to be built. In addition we add two extra classes incuding the FlutterTicTacToeGWBoard, FlutterTicTacToeGWBoardSpace.  These implement the ITicTacToeBoard and ITicTacToeBoardSpace respectively and in the practical terms the feature of winning spaces having the yellow background.
 
 
 ```lang:dart
- class UIClient {
-     ...
-    setState(() {
-      _tictactoe.gamePlay();
-    });
-    ...
+
+class FlutterTicTacToeBoardLine implements ITicTacToeBoardLine{
+
+  TicTacToeGame _tictactoe;
+  FlutterTicTacToeBoardLine(TicTacToeGame tictactoe) { 
+    this._tictactoe=tictactoe; 
+  } 
+
+  @override
+  Widget render(){
+    return Center(
+      child: CustomPaint( //                       <-- CustomPaint widget
+        size: Size(162, 162),
+        painter: MyPainter(this._tictactoe),
+      ),
+    );
+
+  }
 }
 
-class TicTacToeGame  {
-    ...
+class MyPainter extends CustomPainter { //         <-- CustomPainter class
+  TicTacToeGame _tictactoe;
+  MyPainter(TicTacToeGame tictactoe) { 
+    this._tictactoe=tictactoe; 
+  } 
   @override
-  void gamePlay(){
-    if(this.isWinState()||this.isBoardFilled())this.reset();
-      this.getNextState();
+  void paint(Canvas canvas, Size size) {
+    final w0p1 = Offset(0, 26);
+    final w0p2 = Offset(162, 26);
+    final w1p1 = Offset(0, 82);
+    final w1p2 = Offset(162, 82);
+    final w2p1 = Offset(0, 135);
+    final w2p2 = Offset(162, 135);
+    final w3p1 = Offset(26, 0);
+    final w3p2 = Offset(26, 162);
+    final w4p1 = Offset(82, 0);
+    final w4p2 = Offset(82, 162);
+    final w5p1 = Offset(135, 0);
+    final w5p2 = Offset(135, 162);
+    final w6p1 = Offset(0, 0);
+    final w6p2 = Offset(162, 162);
+    final w7p1 = Offset(162, 0);
+    final w7p2 = Offset(0, 162);
+    final paint = Paint()
+      ..color = Colors.red
+      ..strokeWidth = 4;
+    switch (this._tictactoe.windex) {
+      case 0:
+        canvas.drawLine(w0p1, w0p2, paint);  
+        break;
+      case 1:
+        canvas.drawLine(w1p1, w1p2, paint);  
+        break;
+      case 2:
+        canvas.drawLine(w2p1, w2p2, paint);  
+        break;
+      case 3:
+        canvas.drawLine(w3p1, w3p2, paint);  
+        break;
+      case 4:
+        canvas.drawLine(w4p1, w4p2, paint);  
+        break;
+      case 5:
+        canvas.drawLine(w5p1, w5p2, paint);  
+        break;
+      case 6:
+        canvas.drawLine(w6p1, w6p2, paint);  
+        break;
+      case 7:
+        canvas.drawLine(w7p1, w7p2, paint);  
+        break;
+      default:
+    }
+  }
+
+  @override
+  bool shouldRepaint(CustomPainter old) {
+    return (this._tictactoe.windex!=-1);
+  }
+}
+
+
+abstract class ITicTacToeBoardLine {
+  Widget render();
+}
+
+
+class FlutterTicTacToeGWBoard implements ITicTacToeBoard{
+  TicTacToeGame _tictactoe;
+  FlutterTicTacToeGWBoardSpace _space;
+  FlutterTicTacToeBoardLine _lines;
+
+  FlutterTicTacToeGWBoard(TicTacToeGame tictactoe) { 
+    this._tictactoe=tictactoe;
+    this._space=this.getBoardSpace(); 
+    this._lines=this.buildLines();
+  }
+
+  @override
+  ITicTacToeBoardSpace getBoardSpace(){
+    return new FlutterTicTacToeGWBoardSpace(this._tictactoe);
+  }
+
+  @override
+  ITicTacToeBoardLine buildLines(){
+    return new FlutterTicTacToeBoardLine(this._tictactoe);
+  }
+
+  @override
+  Widget render(){
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        Container(
+          child: Center(child: Text('${this._tictactoe.winner}',
+            style: TextStyle(fontSize: 45),
+            textAlign: TextAlign.center,
+          ),)
+        ),
+        Stack(
+          children:<Widget>[
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children:<Widget>[
+              for (var x in [0,1,2])
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    for(var y in [0,1,2])
+                      this._space.render(x*3+y)
+                  ],
+                )
+              ]
+            ),
+            //this._lines.render(),            
+          ],
+        ),
+      ]
+    );
+    
+  }
+}
+
+
+
+class FlutterTicTacToeGWBoardSpace implements ITicTacToeBoardSpace{
+
+  TicTacToeGame _tictactoe;
+  FlutterTicTacToeGWBoardSpace(TicTacToeGame tictactoe) { 
+    this._tictactoe=tictactoe; 
+  } 
+
+
+  @override
+  Widget render(int idx){
+    // print('${(this._tictactoe.windex!=-1)?this._tictactoe.winstates[this._tictactoe.windex]:'chill'}');
+    return Container(
+      decoration: BoxDecoration(
+        color: (this._tictactoe.windex!=-1 
+                && this._tictactoe.winstates[this._tictactoe.windex].contains(idx))
+                ?Colors.yellow:Colors.white, 
+        border: Border.all(
+          color: Colors.black,
+          width: 1,
+        ),
+        borderRadius: BorderRadius.circular(6)
+      ),
+      margin: const EdgeInsets.all(3),
+      width: 50,
+      height:50,
+      child: Center(child: Text('${_tictactoe.gameState[idx]}',
+        style: TextStyle(fontSize: 45),
+        textAlign: TextAlign.center,
+      ),)
+    );
+
   }
 }
 ```
 
 
-# Tic-tac-toe Application - TODO
+# Tic-tac-toe Application
 
-Below is the git diff between the two revisions containing the unfacade and facade changes.
-
-![facade diff](img/facade_diff.png)
-
-We realise just how readable and simplified the facade pattern can make your code when you compare the difference between the facade on the right and unfacade code on the left.
