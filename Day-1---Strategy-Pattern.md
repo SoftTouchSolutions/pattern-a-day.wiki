@@ -68,19 +68,19 @@ class TicTacToeGame implements IGameStrategy {
 }
 ```
 
-The above code structure gives the general implementation for the strategy interface and the concrete strategy class.  The generic strategy inteface being IGameStrategy and the concrete strategy here is the TicTacToeGame.  In the next section we show how this is put together with the calling ui client and some slight modifications.
+The above code structure gives the general implementation for the strategy interface and the concrete strategy class.  The generic strategy inteface being `IGameStrategy` and the concrete strategy here is the `TicTacToeGame`.  In the next section we show how this is put together with the calling ui client and some slight modifications.
 
 Recall the game logic:
 
 ![alt_text](img/23-Days0.png "image_tooltip")
 
-This logic we called gameLoop() in phase one is now replaced by gamePlay() method which is the interface of the game strategy. In addition to isBoardFilled(), getNextState() and checkState() , in phase 1, we added a private method _next(). In this phase we also add the method reset() and the member-string, winner.
+This logic we called `gameLoop()` in phase one is now replaced by `gamePlay()` method which is the interface of the game strategy. In addition to `isBoardFilled()`, `getNextState()` and `checkState()` , in phase 1, we added a private method `_next()`. In this phase we also add the method `reset()` and the member-string, winner.
 
 # Tic-tac-toe Application
 
-The most important modification we make to our TicTacToeGame is that in the implementation we skipped the implemenation of the abstract strategy for the sake of simplification.  Please note however that moving on in future implementations the full implementation of the strategy pattern will be followed.
+The most important modification we make to our `TicTacToeGame` is that in the implementation we skipped the implemenation of the abstract strategy for the sake of simplification.  Please note however that moving on in future implementations the full implementation of the strategy pattern will be followed.
 
-```lang:flutter
+```dart
 import 'dart:math';
 
 class TicTacToeGame {

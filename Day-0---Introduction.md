@@ -147,7 +147,7 @@ From the above analysis, we have enough information to design the implementation
 
 ![alt_text](img/23-Days0.png "image_tooltip")
 
-Here we see that the game-logic can be implemented in a class with three methods namely: isBoardFilled(), getNextState() and checkState() which we consider a better name to be isWinState(). These are in addition to a static gameLoop() method which represents the game logic.  We now obtain the following class diagram.
+Here we see that the game-logic can be implemented in a class with three methods namely: `isBoardFilled()`, `getNextState()` and `checkState()` which we consider a better name to be `isWinState()`. These are in addition to a static `gameLoop()` method which represents the game logic.  We now obtain the following class diagram.
 
 ![alt_text](img/cdm.png "image_tooltip")
 
