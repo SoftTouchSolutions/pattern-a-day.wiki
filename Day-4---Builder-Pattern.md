@@ -9,6 +9,9 @@ Welcome to day four in the series 23-Days-in-patterns.  In this series the TicTa
 In the Builder pattern, The Builder object specifies a part-whole sub-system interface for individual parts making up sub-systems of the whole such that those parts can vary independently at the point creation of the implementing Concrete Builders.
 
 # Builder Pattern UML
+
+The builder pattern in UML looks like this:
+
 ![Builder Pattern](img/builder_uml.png)
 
 # Participating Structure
