@@ -18,6 +18,9 @@ The strategy pattern has been defined as encapsulating elements of an algorithm 
 
 
 # Strategy Pattern UML
+
+The Strategy Pattern in UML looks like this:
+
 ![Strategy Pattern](img/strategy_uml.png)
 
 # Participating Structure

@@ -10,6 +10,9 @@ The Facade pattern provides a consistent interface to a rather complex set of in
 
 
 # Facade Pattern UML
+
+The Facade Pattern in UML looks like this:
+
 ![Strategy Pattern](img/facade_uml.png)
 
 # Participating Structure
