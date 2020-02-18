@@ -13,11 +13,13 @@ In the Builder pattern, The Builder object specifies a part-whole sub-system int
 
 # Participating Structure
 
-The Abstract Builder specifies the products to be built while the Concrete Builders specifies how each constituting product is built. The Director calls Concrete Builders using the abstract Builder interface.  
+The Abstract Builder specifies the products to be built while the Concrete Builders specifies how each constituting product is built. The Director calls Concrete Builders using the abstract Builder interface. 
+
+A typical example can be a car builder having three products, engine, body and wheels.  We can specify two different concrete builders of Saloon and Truck by specifying how each engine, body and wheels products are built within each concrete builder.
 
 # Intent and Tic-tac-toe Motivation
 
-We pick-up right where we left off in [Day 3](Day-3---Abstract-Factory) (Abstract Factory Pattern) where we made slight enhancements to the User Interface by designing a mini UI-Kit.  The complete design looks like this
+Following the car analogy in the preceding section, we pick-up right where we left off in [Day 3](Day-3---Abstract-Factory) (Abstract Factory Pattern) where we made slight enhancements to the User Interface by designing a mini UI-Kit.  The complete design looks like this
 
 ![tictactoe strategy](img/abstract_tictactoe.png)
 
