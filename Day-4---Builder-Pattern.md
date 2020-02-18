@@ -26,7 +26,7 @@ Following the car analogy in the preceding section, we pick-up right where we le
 
 ![tictactoe strategy](img/abstract_tictactoe.png)
 
-A generative pattern was formed by embedding the Builder Pattern within the Abstract Factory Pattern.  The result is that one of the products of the Abstract Factory UI kit we designed for the game of TicTacToe, namely, the `ITicTacToeBoard` interface is, in fact, an Abstract Builder and as such the  Concrete TicTacToeUI kits constitute the Director that will be calling Concrete Builders via the `ITicTacToeBoard` abstract Builder.
+Our first generative design pattern is formed by embedding the Builder Pattern within the Abstract Factory Pattern.  The result produced is that one of the products of the Abstract Factory UI kit we designed for the game of TicTacToe, namely, the `ITicTacToeBoard` interface is, in fact, an Abstract Builder and as such the  Concrete TicTacToeUI kits constitute the Director that will be calling Concrete Builders via the `ITicTacToeBoard` abstract Builder.
 
 ![tictactoe builder uml](img/tictactoe_abstract_simple.png)
 
