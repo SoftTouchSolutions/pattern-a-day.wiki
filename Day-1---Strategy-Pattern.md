@@ -48,7 +48,7 @@ Recall from [day zero](Day-0---Introduction.md) our strategy to develop the game
 
 We continue this implementation at phase 2 where we implement a UI client for our game strategy.
 
-```lang:dart
+```dart
 abstract class IGameStrategy {
   IGameState gameState;
   IWinState winState

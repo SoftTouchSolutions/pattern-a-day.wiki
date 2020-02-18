@@ -31,7 +31,7 @@ We also show the client making only a single call to the Facade rather than gett
 The code structure below shows game play making calls to three internal methods within the TicTacToeGame class which is fine in this case.  In other cases there may be calls to several related classes.
 
 
-```lang:dart
+```dart
  class UIClient {
      ...
     setState(() {

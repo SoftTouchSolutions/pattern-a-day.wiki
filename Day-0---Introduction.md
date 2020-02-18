@@ -155,7 +155,7 @@ In the above diagram, we have already developed the algorithm for the game loop 
 
 ## [Dart Implementation](https://dartpad.dartlang.org/a230864f8ddb7895f22a3c5166375bee)
 
-```lang:dart
+```dart
 import 'dart:math';
 
 class TicTacToe {

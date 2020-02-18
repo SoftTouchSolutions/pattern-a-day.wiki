@@ -38,7 +38,7 @@ The difference between the two is that while the former, FlutterTicTacToeBoard e
 Following from code in [Day 3](Day-3---Abstract-Factory-Pattern.md) we add a ITicTacToeBoardLine interface and FlutterTicTacToeBoardLine realisation of the interface to render the winning strike line and add this as a part of the products to be built. In addition we add two extra classes incuding the FlutterTicTacToeGWBoard, FlutterTicTacToeGWBoardSpace.  These implement the ITicTacToeBoard and ITicTacToeBoardSpace respectively and in the practical terms the feature of winning spaces having the yellow background.
 
 
-```lang:dart
+```dart
 
 class FlutterTicTacToeBoardLine implements ITicTacToeBoardLine{
 
@@ -222,5 +222,43 @@ class FlutterTicTacToeGWBoardSpace implements ITicTacToeBoardSpace{
 ```
 
 
-# Tic-tac-toe Application
+# [Tic-tac-toe Application](http://apps.softtouchsolutions.net/apps/flutter/tictactoe)
+
+
+A few adjustments are made to the game strategy class, TicTacToeGame.dart.
+A variable was added to keep track of the winning spaces array and then assigned when we check that the last move was a winning move.
+
+
+```dart
+
+  bool isWinState() {
+    var winstate=false;
+    for(var i=0;i<this.winstates.length;i++){
+      if(gameState[winstates[i][0]]!='-' && gameState[winstates[i][0]]==gameState[winstates[i][1]] && gameState[winstates[i][1]]==gameState[winstates[i][2]]){
+        this.windex=i;
+        winstate=true;
+        break;
+      }
+    }
+    return winstate;
+  }
+
+```
+
+This episode witnessed the creation of two types of Tic Tac Toe board user interfaces which differs from the way in which the game ends.  The games can be found [here](http://apps.softtouchsolutions.net/apps/flutter/tictactoe/linewin) and [here](http://apps.softtouchsolutions.net/apps/flutter/tictactoe) and the complete article lives [here](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/Day-4---Builder-Pattern).
+
+
+The interfaces were achieved using our first generative design pattern involving the Builder and Abstract Factory design patterns. We switch between the glow and line version by setting the `glow` parameter to `true`.  While the board interface is still called from our main dart file with a single line of code as follows:
+
+```dart
+...
+      body: Center(
+        // Center is a layout widget. It takes a single child and positions it
+        // in the middle of the parent.
+        child: FlutterTicTacToeUI().getBoard(_tictactoe,true).render()
+      ),
+...
+```
+
+There are however a few concerns with the resulting code.  The major concern being a violation of one of the SOLID design principles. Something which the term has been coined, code smell.  These are unhealthy pieces of programming that violoate coding best practices.  Can anyone identify this code smell and which SOLID principle was violated?  This will be addressed in a later article. A hint is that the code smell can be found in the [FlutterTicTacToeGWBoard](https://github.com/SoftTouchSolutions/pattern-a-day/blob/flutter_builder_pattern/dart_flutter/tictactoe/lib/design_patterns/abstract_factory/Board/FlutterTicTacToeGWBoard.dart) class. 
 

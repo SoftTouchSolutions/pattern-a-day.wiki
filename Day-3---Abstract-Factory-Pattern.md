@@ -52,7 +52,7 @@ We use an Abstract Factory for the Board while superimposing a Builder pattern f
 
 With these realisations, the Abstract Factory pattern begins to emerge and it can be seen just how elegant and simple the design is.  Below are the contract specifications and in the next section we show the realisations.
 
-```lang:dart
+```dart
 
 abstract class ITicTacToeUIFactory {
   ITicTacToeBoard getBoard(TicTacToeGame tictactoe);
@@ -75,7 +75,7 @@ The render method contained in the two product contracts represent family-specif
 
 Below is the implementation of the  FlutterTicTacToeUI factory and FlutterTicTacToeBoard classes which respectively implement the abstract ITicTacToeUIFactory and ITicTacToeBoard classes.
 
-```lang:dart.
+```dart.
 
 class FlutterTicTacToeUI implements ITicTacToeUIFactory {
   @override
@@ -128,7 +128,7 @@ class FlutterTicTacToeBoard implements ITicTacToeBoard{
 ```
 We also realise the ITicTacToeBoardSpace in flutter using the FlutterTicTacToeBoarSpace class.  Please observe that these two realisations are reusing of the TicTacToeGame engine object we created at the beginning of the series in [Day 0](Day-0---Introduction.md) and [Day 1](Day-1---Strategy-Pattern.md).
 
-```lang:dart
+```dart
 
 
 import 'package:flutter/material.dart';
@@ -173,7 +173,7 @@ In the above implementation we clearly separate the concerns when mapping out ou
 
 Finally, observe that the code for the user interface in the main dart file is called using a single line of code.
 
-```lang:dart
+```dart
 ...
       body: Center(
         // Center is a layout widget. It takes a single child and positions it
