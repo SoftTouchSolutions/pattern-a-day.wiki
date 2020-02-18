@@ -22,7 +22,7 @@ A typical example is the `Car` Builder.  This abstract Car Builder has three pro
 
 # Intent and Tic-tac-toe Motivation
 
-Following the car analogy in the preceding section, we pick-up right where we left off in [Day 3](Day-3---Abstract-Factory) (Abstract Factory Pattern) where we made slight enhancements to the User Interface by designing a mini UI-Kit.  The complete design looks like this
+Following the car analogy in the preceding section, we pick-up right where we left off in [Day 3](Day-3---Abstract-Factory) (Abstract Factory Pattern) where we made slight enhancements to the User Interface by designing a mini UI-Kit.  The complete design looked like this
 
 ![tictactoe strategy](img/abstract_tictactoe.png)
 
