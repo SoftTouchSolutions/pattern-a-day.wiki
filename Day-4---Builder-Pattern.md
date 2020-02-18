@@ -250,7 +250,7 @@ A variable was added to keep track of the winning spaces array and then assigned
 
 ```
 
-This episode witnessed the creation of two types of Tic Tac Toe board user interfaces which differs from each other in the way in which each game ends.  The games can be found [here](http://apps.softtouchsolutions.net/apps/flutter/tictactoe/linewin) and [here](http://apps.softtouchsolutions.net/apps/flutter/tictactoe) and the complete article lives [here](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/Day-4---Builder-Pattern).
+This episode witnessed the creation of two types of Tic Tac Toe board user interfaces which differ from each other in the way in which each game ends.  The games can be found [here](http://apps.softtouchsolutions.net/apps/flutter/tictactoe/linewin) and [here](http://apps.softtouchsolutions.net/apps/flutter/tictactoe) and the complete article lives [here](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/Day-4---Builder-Pattern).
 
 
 The interfaces were achieved using our first generative design pattern involving the Builder and Abstract Factory design patterns. We switch between the glow and line version by setting the `glow` parameter to `true` or `false`.  The tic tac toe board user interface however, is still called from our main dart file with a single line of code as follows:
