@@ -252,11 +252,11 @@ The interfaces were achieved using our first generative design pattern involving
 
 ```dart
 ...
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: FlutterTicTacToeUI().getBoard(_tictactoe,true).render()
-      ),
+body: Center(
+// Center is a layout widget. It takes a single child and positions it
+// in the middle of the parent.
+child: FlutterTicTacToeUI().getBoard(_tictactoe,true).render()
+),
 ...
 ```
 
