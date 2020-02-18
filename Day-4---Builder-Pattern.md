@@ -2,7 +2,7 @@
 
 # Introduction 
 
-Welcome to day four in the series 23-Days-in-patterns.  In this series the TicTacToe game is used to break down 23 core design patterns defined in the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also make use of the [dofactory.com](https://www.dofactory.com/net/design-patterns) implementations from which the designed patterns are summarised.  In this article, we consider our first generative design pattern. However, our focus will be on the Builder pattern.
+Welcome to day four in the series 23-Days-in-patterns.  In this series, the TicTacToe game is used to break down 23 core design patterns defined in the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also make reference to the [dofactory.com](https://www.dofactory.com/net/design-patterns) implementations from which the designed patterns are summarised.  In this article, we consider our first generative design pattern. However, our focus will be on the Builder pattern.
 
 # What is the Builder pattern?
 
@@ -253,7 +253,7 @@ A variable was added to keep track of the winning spaces array and then assigned
 This episode witnessed the creation of two types of Tic Tac Toe board user interfaces which differ from each other in the way in which each game ends.  The games can be found [here](http://apps.softtouchsolutions.net/apps/flutter/tictactoe/linewin) and [here](http://apps.softtouchsolutions.net/apps/flutter/tictactoe) and the complete article lives [here](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/Day-4---Builder-Pattern).
 
 
-The interfaces were achieved using our first generative design pattern involving the Builder and Abstract Factory design patterns. We switch between the glow and line version by setting the `glow` parameter to `true` or `false`.  The tic tac toe board user interface however, is still called from our main dart file with a single line of code as follows:
+The interfaces were achieved using our first generative design pattern involving the Builder and Abstract Factory design patterns. We switch between the glow and line version by setting the `glow` parameter to `true` or `false`.  The Tic Tac Toe board user interface, however, is still called from our main dart file with a single line of code as follows:
 
 ```dart
 ...
@@ -265,5 +265,5 @@ child: FlutterTicTacToeUI().getBoard(_tictactoe,true).render()
 ...
 ```
 
-There are however a few concerns with the resulting code.  The major concern being a violation of one of the SOLID design principles. The term code smell has been coined for code like this.  These are unhealthy pieces of programming that tend to violate coding best practices.  Can anyone identify any code smells and which SOLID principle or other principles are being violated?  The major concern will be addressed in a later article. A hint is that the code smell for this major concern can be found in the [FlutterTicTacToeGWBoard](https://github.com/SoftTouchSolutions/pattern-a-day/blob/flutter_builder_pattern/dart_flutter/tictactoe/lib/design_patterns/abstract_factory/Board/FlutterTicTacToeGWBoard.dart) class. 
+There are however a few concerns with the resulting code.  The major concern is a violation of one of the SOLID design principles. The term code smell has been coined for code like this.  These are unhealthy pieces of programming that tend to violate coding best practices.  Can anyone identify any code smells and which SOLID principle or other principles are being violated?  The major concern will be addressed in a later article. A hint is that the code smell for this major concern can be found in the [FlutterTicTacToeGWBoard](https://github.com/SoftTouchSolutions/pattern-a-day/blob/flutter_builder_pattern/dart_flutter/tictactoe/lib/design_patterns/abstract_factory/Board/FlutterTicTacToeGWBoard.dart) class. 
 
