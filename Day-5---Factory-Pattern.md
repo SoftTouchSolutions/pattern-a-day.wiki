@@ -47,13 +47,13 @@ Therefore what followed was that the Service is efficiently added at web host st
 **`program.cs`**
 ```csharp
 ...
-        public static async Task Main(string[] args)
-        {
-            var builder = WebAssemblyHostBuilder.CreateDefault(args);
-            builder.Services.AddScoped<TicTacToeGame>();
-            builder.RootComponents.Add<App>("app");
-            await builder.Build().RunAsync();
-        }
+public static async Task Main(string[] args)
+{
+    var builder = WebAssemblyHostBuilder.CreateDefault(args);
+    builder.Services.AddScoped<TicTacToeGame>();
+    builder.RootComponents.Add<App>("app");
+    await builder.Build().RunAsync();
+}
 ...
 ```
 
