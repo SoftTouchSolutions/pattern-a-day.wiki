@@ -132,7 +132,6 @@ Finally, observe that the razor component files, which consisted the UI class co
         @for (int i=0;i<9;i++)
         {
           <BlazorTicTacToeBoardSpace Idx=i TicTacToe="tictactoe"/>
-            @* <li data=@use.Key onclick=@(()=>ClickMe(use.Value))>@use.Value</li> *@
         } 
         </div>
     </div>
@@ -214,4 +213,4 @@ We are also able to decouple the abstract-interface aspects of the UI-kit from t
 
 ![DotNet Blazor tic-tac-toe](img/blazor_demo.png)
 
-The game output shown in the illustration above can be launched [here](http://apps.softtouchsolution.net/apps/blazor/tictactoe) and this article and source code can be found [here](https://github.com/SoftTouchSolutions/pattern-a-day/wiki).
+The game output shown in the illustration above can be launched [here](http://apps.softtouchsolution.net/apps/blazor/tictactoe), and this article and source code can be found [here](https://github.com/SoftTouchSolutions/pattern-a-day/wiki).
