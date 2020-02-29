@@ -1,6 +1,6 @@
 # Introduction
 
-Welcome to day five in the series 23-Days-in-patterns.  In this series, the TicTacToe game is used to break down 23 core design patterns defined in the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also reference the [dofactory.com](https://www.dofactory.com/net/design-patterns) implementations where the designed patterns are summarised.  In this article, we consider our second generative design pattern. Today, while our focus is on the Factory method.
+Welcome to day five in the series 23-Days-in-patterns.  In this series, the TicTacToe game is used to break down 23 core design patterns defined in the gang-of-four book: [Design Patterns, Elements of Reusable software](https://www.amazon.co.uk/Design-patterns-elements-reusable-object-oriented/dp/0201633612/ref=sr_1_1?crid=2GX83VIMD6RBQ&keywords=gang+of+four+design+patterns&qid=1579647874&sprefix=gang+of+ffour%2Caps%2C142&sr=8-1).  We also reference the [dofactory.com](https://www.dofactory.com/net/design-patterns) implementations where the designed patterns are summarised.  In this article, we consider our second generative design pattern, while our focus is on the Factory method.
 
 # What is the Factory Method
 
