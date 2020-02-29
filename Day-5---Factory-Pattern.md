@@ -208,7 +208,7 @@ At the same time, we indulged in two Blazor implementations.  A server and clien
 
 While, the direct Factory products of the `ICursesTicTacToeUI` were not implemented in this episode, the tone was set by the core structure seen in the `DotNetBlazorTicTacToeUI` abstract factory imlementation.   This is because at this point also there is a generative structure being developed in the form of embedding the Factory pattern within the Abstract Factory.
 
-We are also able to decouple the abstract-interface aspects of the UI-kit from the Concrete DotNet Blazor products ensuring that the abstract interface remains free of platform dependency and reusable in the `ICursesTicTacToeUI` case.
+We are also able to decouple the abstract-interface aspects of the UI-kit from the Concrete DotNet Blazor razor component UI products ensuring that the abstract interface remains free of platform dependency and reusable in the `ICursesTicTacToeUI` case.
 
 ![DotNet Blazor tic-tac-toe](img/blazor_demo.png)
 
