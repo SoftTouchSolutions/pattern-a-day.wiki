@@ -128,7 +128,6 @@ Finally, observe that the razor component files, which consisted the UI class co
 <h1>@tictactoe.winner</h1>
     <div class="main-board">
         <div class="grid-container">
-        @* @foreach (var use in Params.InitData.UsagesMenu) *@
         @for (int i=0;i<9;i++)
         {
           <BlazorTicTacToeBoardSpace Idx=i TicTacToe="tictactoe"/>
