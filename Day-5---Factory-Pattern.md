@@ -206,7 +206,7 @@ In today's session, we stepped back to implement the mini UI toolkit we implemen
 
 We show that using the patterns considered so far, a consistent implementation is achievable.  
 
-At the same time, we indulged in two Blazor implementations.  A server and client-side Blazor implementation.  This afforded the opportunity of discarding abstract components of the design while mainting the abstract interface.
+At the same time, we indulged in two Blazor implementations.  A server and client-side Blazor implementation.  This afforded the opportunity of discarding abstract components of the design while mainting the abstract interface for the client implementation.
 
 While, the direct Factory products of the `ICursesTicTacToeUI` were not implemented in this episode, the core structure was seen from the `DotNetBlazorTicTacToeUI` abstract factory.   This is because at this point also there is a generative structure being developed in form embedding the Factory pattern within the Abstract Factory.
 
