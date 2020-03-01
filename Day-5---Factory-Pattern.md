@@ -42,7 +42,7 @@ The two reasons why it was necessary to filter the abstract implementation and d
 
 Firstly, simply because the main function of the abstraction  which is dependency injection had already be achieved with Blazor's dependency injection implementation.
 
-Therefore what followed was that the Service is efficiently added at web host startup and later injected into the components as given in the snippet below.
+Therefore what followed was that the `TicTacToeGame` instance is efficiently added at web host startup and later injected into the components as given in the snippet below.
 
 **`program.cs`**
 ```csharp
@@ -57,7 +57,7 @@ public static async Task Main(string[] args)
 ...
 ```
 
-Notice the `TicTacToeGame` strategy being added as a service for the Host engine and later injected into the UI component `BlazorTicTacToeBoard.razor`.  Recall also, that this is one of the concrete products which is used by the abstractions made redundant by ASP.NET Blazor's DI system.
+Notice the `TicTacToeGame` strategy being added as a service for the Host engine and later injected into the UI component `BlazorTicTacToeBoard.razor`.  Recall also, that this is one of the concrete products which is used by the abstractions. These super classes had abstractions now made redundant by ASP.NET Blazor's DI system.
 
 **`BlazorTicTacToeBoard.razor`**
 
