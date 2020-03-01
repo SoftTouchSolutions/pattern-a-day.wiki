@@ -32,7 +32,7 @@ Also, observe that each of these have the products that they utilise, namely, th
 
 # Tic-tac-toe Factory pattern code structure.
 
-All the previous articles in the series are written based on Flutter, however, the mini UI kit-series is geared toward a platform-neutral mini UI that would be easy or straight forward to implement in other platforms.  
+So far, all prior articles in this series have been based on the Flutter framework, however, the mini UI kit-series is geared toward a platform-neutral mini UI that would be easy or straight forward to implement in other platforms.  
 
 The mini-UI-kit design was therefore ported over to the DotNet Blazor platform.  Although after having to conform to the new rules of engagement as well as leveraging the benefits of following the system, a bulk of the design artefacts namely the abstractions became redundant, the concretions which became ```.razor``` files followed the design patterns as though the concretions were present.  
 
