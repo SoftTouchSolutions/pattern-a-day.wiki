@@ -34,7 +34,7 @@ Also, observe that each of these have the products that they create, namely, the
 
 So far, all prior articles in this series have been based on the Flutter framework, however, the mini UI kit-series is geared toward a platform-neutral mini UI that would be easy or straight forward to implement in other platforms.  
 
-The mini-UI-kit design was therefore ported over to the DotNet Blazor platform.  Although after having to conform to the new rules of engagement as well as leveraging the benefits of following the system, a bulk of the design artefacts namely the abstractions became redundant, the concretions which translated to ```.razor``` components followed the design patterns as though the concretions were present.  
+The mini-UI-kit design was therefore ported over to the DotNet Blazor platform.  Although after having to conform to the new rules of engagement as well as leveraging the benefits of following the system, a bulk of the design artefacts namely the abstractions became redundant, the concretions which translated to ```.razor``` components followed the design patterns as though the abstractions were present.  
 
 Indeed, due to psychological effects of porting from ASP.NET core 2.0 and 3.0, two UI frameworks have been developed one for server-side Blazor and the other for client-side Blazor.  The server-side maintained the legacy abstraction while the client-side implementation only filtered what was necessary.   Although both implementations have basic functionality, they lack modularity and violate the DRY principle.  The solution for this is to create a front-end component library thereby reusing the same User Interface components across server and client projects.
 
