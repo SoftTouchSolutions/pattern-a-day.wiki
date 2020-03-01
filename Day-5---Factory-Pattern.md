@@ -38,7 +38,7 @@ The mini-UI-kit design was therefore ported over to the DotNet Blazor platform. 
 
 Indeed, due to psychological effects of porting from ASP.NET core 2.0 to ASP.NET core 3.0, two UI frameworks were developed. The first being a server-side DotNet Blazor implementation and the second, a client-side DotNet Blazor implementation.  The server-side maintained the legacy abstraction while the client-side implementation  filtered only necessary implementations.   Although both implementations have basic functionality, they lack the modularity that is consistent with the DRY principle.  The solution for this is to create a front-end component library thereby reusing the same User Interface components across server and client projects.
 
-The two reasons why it was necessary to filter abstraction implementation and discard the super-class abstractions are as follows. 
+The two reasons why it was necessary to filter the abstract implementation and discard the super-classes are as follows. 
 
 Firstly, simply because the main function of the abstraction  which is dependency injection had already be achieved with Blazor's dependency injection implementation.
 
@@ -59,8 +59,6 @@ public static async Task Main(string[] args)
 
 Notice the `TicTacToeGame` strategy being added as a service for the Host engine and later injected into the UI component `BlazorTicTacToeBoard.razor`.  Recall also, that this is one of the concrete products which is used by the abstractions made redundant by ASP.NET Blazor's DI system.
 
-While maintaining the core architecture the final client-side Blazor implementation consited of three classes, the `TicTacToeGame` strategy and the product-components of the UI classes namely `BlazorTicTacToeBoard` and `BlazorTicTacToeBoardSpace`.  For the sake of simplicity and speed, the `BlazorTicTacToeBoardLine` component was not used and left for a later revision.
-
 **`BlazorTicTacToeBoard.razor`**
 
 ```csharp
@@ -68,6 +66,8 @@ While maintaining the core architecture the final client-side Blazor implementat
 @inject TicTacToeGame tictactoe
 ...
 ```
+
+While maintaining the core architecture the final client-side Blazor implementation consited of three classes, the `TicTacToeGame` strategy and the product-components of the UI classes namely `BlazorTicTacToeBoard` and `BlazorTicTacToeBoardSpace`.  For the sake of simplicity and speed, the `BlazorTicTacToeBoardLine` component was not used and left for a later revision.
 
 The second reason why the abstraction was discarded was that it is recommended that in order to propagate loose coupling of objects, it is a recommended Software Engineering practice to favour composition over inheritance.  That is, if there is sufficient reason, use composition instead of inheritance.   
 
