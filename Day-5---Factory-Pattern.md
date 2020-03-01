@@ -75,11 +75,11 @@ However, notice that though in the client implementation although we followed th
 
 The rule of thumb followed in this implementation is that a good mapping can be achieved in whichever platform the UI is ported to as long as the platform supports UI component structures.  
 
-Before recent times, the default web implementations do not have explicit component structures.  Recent front-end frameworks however, such as Flutter, Vue, React and Angular have added the much-needed component architecture into their frameworks.
+Before recent times, default web implementations do not have explicit component structures.  Recent front-end frameworks however, such as Flutter, Vue, React and Angular have added the much-needed component architecture into their frameworks.
 
 # [Tic-tac-toe Application](http://apps.softtouchsolutions.net/apps/blazor/tictactoe)
 
-In addition to dependency injection discussed in the preceding sections the DotNet Blazor implementation was characterised by the implementations described in following paragraphs.
+In addition to dependency injection discussed in the preceding sections, the DotNet Blazor implementation was characterised by the implementations described in following paragraphs.
 
 No changes were made to `TicTacToeGame` strategy injected into the `BlazorTicTacToeBoard` component.   However, the dart version was converted to a Csharp version.
 
