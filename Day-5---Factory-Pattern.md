@@ -57,7 +57,7 @@ public static async Task Main(string[] args)
 ...
 ```
 
-Notice the `TicTacToeGame` strategy being added as a service for the Host engine and later injected into the UI component `BlazorTicTacToeBoard.razor`.  Recall also, that this is one of the concrete products which is used by the abstractions. These super classes had abstractions now made redundant by ASP.NET Blazor's DI system.
+Notice the `TicTacToeGame` strategy being added as a service for the Host engine and later injected into the UI component `BlazorTicTacToeBoard.razor`.  Recall also, that `BlazorTicTacToeBoard` is one of the concrete products which is used by the abstractions. These super classes had abstractions now made redundant by ASP.NET Blazor's DI system.
 
 **`BlazorTicTacToeBoard.razor`**
 
