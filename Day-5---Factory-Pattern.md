@@ -75,7 +75,7 @@ Notice however that though in the client implementation followed this rule and d
 
 The rule of thumb followed in this implementation is that a good mapping can be achieved in whichever platform the UI is ported to as long as the platform supports UI component structures.  
 
-Before recent times, default web implementations do not have explicit component structures.  Recent front-end frameworks however, such as Flutter, Vue, React and Angular have added the much-needed component architecture into their frameworks.
+Before recent times, default web implementations do not have explicit component structures.  Recent front-end frameworks however, such as Flutter, Vue, React and Angular have added the much-needed component architecture into their frameworks.  While the rest incorporate css, javascript and html, Flutter on the other hand maintains a pure dart implementation of the component architecture. Furthermore, Microsoft ASP.NET Blazor, as we mentioned earlier, incorporates css and html but attempts to replace javascript with C# in the Blazor component architecture.
 
 # [Tic-tac-toe Application](http://apps.softtouchsolutions.net/apps/blazor/tictactoe)
 
