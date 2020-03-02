@@ -18,7 +18,7 @@ The factory pattern in UML looks like this:
 
 # Participating Structure
 
-Similar to the Builder pattern.  There is an abstract structure called the abstract ```Creator``` which has the  ```factoryMethod()``` used to instantiate the class.  This method is therefore called from the ```ConcreateCreator``` class. In turn, the `ConcreteCreators` make use of the `ConcreteProducts`.
+Similar to the Builder pattern.  There is an abstract structure called the abstract ```Creator``` which has the  ```factoryMethod()``` used to instantiate the class.  This method is therefore called from the ```ConcreateCreator``` class. In turn, the `ConcreteCreators` make instantiate the `ConcreteProducts`.
 
 # Intent and Tic-tac-toe Motivation
 
@@ -34,11 +34,11 @@ Also, observe that each of these have the products that they create, namely, the
 
 So far, all prior articles in this series have been based on the Flutter framework, however, the mini UI kit-series is geared toward a platform-neutral mini UI that would be easy or straight forward to implement in other platforms.  
 
-The mini-UI-kit design was therefore ported over to the DotNet Blazor platform.  Although after having to conform to the new rules of engagement as well as leveraging the benefits of following the system, a bulk of the design artefacts namely the abstractions became redundant, the concretions which translated to ```.razor``` components followed the design patterns as though the abstractions were present.  
+The mini-UI-kit design was therefore ported over to the Microsoft ASP.Net Blazor (DotNet Blazor or Blazor for short) platform.  After having to conform to the new rules of engagement as well as leveraging the benefits of following the Blazor platform, a bulk of the design artefacts namely the abstractions became redundant. The abreast concretions  however, which translated to ```.razor``` components, followed the design patterns as though the abstractions were present.  
 
 Indeed, due to psychological effects of moving from Microsoft ASP.NET core 2.x to ASP.NET core 3.x, two UI frameworks were developed. The first being a server-side DotNet Blazor implementation and the second, a client-side DotNet Blazor implementation.  The server-side maintained the legacy abstraction while the client-side implementation  filtered only necessary implementations.   Although both implementations have basic functionality, they lack the modularity that is consistent with the DRY principle.  The solution for this is to create a front-end component library thereby reusing the same User Interface components across server and client projects.
 
-The two reasons why it was necessary to filter the abstract implementation and discard the super-classes are as follows. 
+The three reasons why it was necessary to filter the abstract implementation and discard the super-classes are as follows. 
 
 Firstly, simply because the main function of the abstraction  which is dependency injection had already be achieved with Blazor's dependency injection implementation.
 
@@ -57,7 +57,7 @@ public static async Task Main(string[] args)
 ...
 ```
 
-Notice the `TicTacToeGame` strategy being added as a service for the Host engine and later injected into the UI component `BlazorTicTacToeBoard.razor`.  Recall also, that `BlazorTicTacToeBoard` is one of the concrete products which is produced by the mini-UI Abstract Factory interface. These super classes had implementation that were made redundant by ASP.NET Blazor's DI system.
+Notice the `TicTacToeGame` strategy being added as a service for the Host engine and later injected into the UI component `BlazorTicTacToeBoard.razor`.  Recall also, that `BlazorTicTacToeBoard` is one of the concrete products which is produced by the mini-UI Abstract Factory interface. These super classes had implementations that were made redundant by ASP.NET Blazor's DI system.
 
 **`BlazorTicTacToeBoard.razor`**
 
@@ -67,9 +67,13 @@ Notice the `TicTacToeGame` strategy being added as a service for the Host engine
 ...
 ```
 
-While preserving the core architecture and interface dictated by the discarded abstractions, the final client-side Blazor implementation consited of three classes, the `TicTacToeGame` strategy and the product-components of the UI classes namely `BlazorTicTacToeBoard` and `BlazorTicTacToeBoardSpace`.  For the sake of simplicity and speed, the `BlazorTicTacToeBoardLine` component was not used and left for a later revision.
+While preserving the core architecture and interface dictated by the discarded abstractions, the final client-side Blazor implementation consisted of three classes, the `TicTacToeGame` strategy and the  UI component classes namely `BlazorTicTacToeBoard` and `BlazorTicTacToeBoardSpace`.  For the sake of simplicity and speed, the `BlazorTicTacToeBoardLine` component was not used and left for a later revision.
 
 The second reason why the abstraction was discarded was that it is recommended that in order to propagate loose coupling of objects, it is a recommended Software Engineering practice to favour composition over inheritance.  That is, if there is sufficient reason, use composition instead of inheritance.   
+
+This loose coupling enabled full composition of objects created by inheritance most notably the TicTacToeGame strategy.
+
+The third reason is that the decoupling of the abstractions also enabled the pure abstraction along with the TicTacToeGame strategy to be seperately implemented as a library to be shared by the any DotNet implementation requiring a TicTacToeGame strategy and UI. Hence, sharable across the DotNetBlazorTicTacToeUI and DotNetCursesTicTacToeUI factories. 
 
 Notice however that though in the client implementation followed this rule and discarded the abstract inheritance, the discarded inherited interface is maintained.
 
