@@ -71,7 +71,7 @@ While preserving the core architecture and interface dictated by the discarded a
 
 The second reason why the abstraction was discarded was that it is recommended that in order to propagate loose coupling of objects, it is a recommended Software Engineering practice to favour composition over inheritance.  That is, if there is sufficient reason, use composition instead of inheritance.   
 
-However, notice that though in the client implementation although we followed this rule and discarded the abstractions, the inheritance interface is maintained.
+Notice however that though in the client implementation followed this rule and discarded the abstract inheritance, the discarded inherited interface is maintained.
 
 The rule of thumb followed in this implementation is that a good mapping can be achieved in whichever platform the UI is ported to as long as the platform supports UI component structures.  
 
