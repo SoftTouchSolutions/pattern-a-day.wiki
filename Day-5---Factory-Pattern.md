@@ -18,7 +18,7 @@ The factory pattern in UML looks like this:
 
 # Participating Structure
 
-Similar to the Builder pattern.  There is an abstract structure called the abstract ```Creator``` which has the  ```factoryMethod()``` used to instantiate the class.  This method is therefore called from the ```ConcreateCreator``` class. In turn, the `ConcreteCreators` make use of the `ConcreteProducts`.
+Similar to the Builder pattern.  There is an abstract structure called the abstract ```Creator``` which has the  ```factoryMethod()``` used to instantiate the class.  This method is therefore called from the ```ConcreateCreator``` class. In turn, the `ConcreteCreators` make instantiate the `ConcreteProducts`.
 
 # Intent and Tic-tac-toe Motivation
 
