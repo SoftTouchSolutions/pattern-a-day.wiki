@@ -67,7 +67,7 @@ Notice the `TicTacToeGame` strategy being added as a service for the Host engine
 ...
 ```
 
-While preserving the core architecture and interface dictated by the discarded abstractions, the final client-side Blazor implementation consited of three classes, the `TicTacToeGame` strategy and the product-components of the UI classes namely `BlazorTicTacToeBoard` and `BlazorTicTacToeBoardSpace`.  For the sake of simplicity and speed, the `BlazorTicTacToeBoardLine` component was not used and left for a later revision.
+While preserving the core architecture and interface dictated by the discarded abstractions, the final client-side Blazor implementation consisted of three classes, the `TicTacToeGame` strategy and the product-components of the UI classes namely `BlazorTicTacToeBoard` and `BlazorTicTacToeBoardSpace`.  For the sake of simplicity and speed, the `BlazorTicTacToeBoardLine` component was not used and left for a later revision.
 
 The second reason why the abstraction was discarded was that it is recommended that in order to propagate loose coupling of objects, it is a recommended Software Engineering practice to favour composition over inheritance.  That is, if there is sufficient reason, use composition instead of inheritance.   
 
