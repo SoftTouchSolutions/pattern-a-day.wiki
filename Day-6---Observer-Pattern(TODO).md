@@ -44,13 +44,20 @@ Using the [Factory method](Day-5---Factory-Pattern.md) we again embed two differ
 
 ![User Interface classes](img/input_method.png)
 
-Notice that there are three Concretions for each Abstraction instead of two.  The third concretion represents a generic concretion.  The following TicTacToe User interface input Observer design is derived.
+Notice that there are three Concretions for each Abstraction instead of two.  The third concretion represents a generic/default concretion.   Assuming each Factory concretion is a switch case, then the third concretion i.e. `FlutterInputMethod` and `FlutterInputAction` represent the default implementation. The following TicTacToe User interface input Observer design is derived.
 
 ![User Input Observer design](img/input_observer.png)
 
 Also, observe that in the initial designs, the Flutter UIKit was used as the concrete classes.  However, in this session, the focus was shifted away from flutter implementation to the NCurses and Blazor platforms.  Thus the observer pattern concretions can be substituted with the various UI-kits as was done having both Blazor and NCurses concretions.  This pattern has been observed in previous sessions within the mini-UI kit series and this is the idea behind the Abstract Factory pattern.  The concept is using a single Abstract Factory abstraction various Kits can be manufactured.  However, let us not deviate from the Observer pattern as this has been covered in [Day 3](Day-3---Abstract-Factory.md).  It is, however, mentioned here as the generative pattern consisting of the Abstract Factory, Factory and Observer patterns are super-imposed within today's session and this explains the degree of complexity in the UML diagram.
 
+An approximation to the overall UI-kit design is shown in the representation below.
+
+![UI Framework](img/ui_framework.png)
+
+This is considered an approximation because, in the figure above, the User Interaction is being used by User Interface components. In the above figure particularly, this is shown to be the `AbstractTicTacToeBoardSpace` whereas in practice it can be any UI component including the Board as well as the BoardSpace components developed in this mini-series.
+
 # Tic-tac-toe Observer Code Structure
+
 To fully implement the Observer pattern, two changes are made to the TicTacToeGame strategy class.
 
 First, the User Interaction logic was added to implement the gameplay between the human and the computer.  Previously implemented simulations were computer versus computer simulations.
