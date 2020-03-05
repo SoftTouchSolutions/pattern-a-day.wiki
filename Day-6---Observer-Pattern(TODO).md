@@ -60,7 +60,7 @@ This is considered an approximation because, in the figure above, the User Inter
 
 To fully implement the Observer pattern, two changes are made to the TicTacToeGame strategy class.
 
-First, the User Interaction logic was added to implement the gameplay between the human and the computer.  Previously implemented simulations were computer versus computer simulations.
+First, the User Interaction logic was added to implement the gameplay between a human and the computer.  Previous TicTacToe implementations so far have been computer versus computer simulations.
 
 ```csharp
 public class TicTacToeGame:ITicTacToeStrategy {
@@ -84,10 +84,7 @@ public class TicTacToeGame:ITicTacToeStrategy {
 
 ![user interaction changes](img/interaction_diff.png)
 
-# Tic-tac-toe Application - TODO
+Secondly,
 
-Below is the git diff between the two revisions containing the unfacade and facade changes.
+# Tic-tac-toe Application 
 
-![facade diff](img/facade_diff.png)
-
-We realise just how readable and simplified the facade pattern can make your code when you compare the difference between the facade on the right and unfacade code on the left.
