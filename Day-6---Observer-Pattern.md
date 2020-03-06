@@ -39,7 +39,7 @@ The mini-UI Kit series started with the overall design of the User Interface Abs
 The initial classes for the UI were represented as follows.
 ![input interface](img/input_tree.png)
 
-The workshop today focuses on the last two tasks of the overall workflow.  That is, on the ActivateUserInput and RespondToUserInput aspects of the mini-UI kit. You may have already guessed how these fall in line with the Observer pattern.  Here the Subject is represented with an `AbstractTicTacToeInputMethod` publisher and the Observer with an `AbstractTicTacToeInputAction` which subscribes to the `AbstractTicTacToeInputMethod`.  
+The workshop today focuses on the last two tasks of the overall workflow.  That is, on the ActivateUserInput and RespondToUserInput aspects of the mini-UI kit. You may have already guessed how these fall in line with the Observer pattern.  Here the Subject is represented with the `AbstractTicTacToeInputMethod` publisher and the Observer with the `AbstractTicTacToeInputAction` which subscribes to the `AbstractTicTacToeInputMethod`.  
 
 Using the [Factory method](Day-5---Factory-Pattern.md) we again embed two different types of Subscribers and Publishers.  The `AbstractTicTacToeTextInputMethod` publisher, with the corresponding `AbstractTicTacToeTextInputAction` subscriber and the `AbstractTicTacToeMouseInputMethod` publsiher and corresponding `AbstractTicTacToeTextInputMethod`.  The class structure along with the abstractions is in the illustration below.
 
