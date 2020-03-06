@@ -33,7 +33,8 @@ And the NCurses (terminal-based) platform (using C#)
 In this session, both Blazor platform User event wire-up and NCurses platform implementation are explored.  
 
 The mini-UI Kit series started with the overall design of the User Interface Abstract Factory.  Recall the UI-kit  workflow below
-![input interface](img/uiworkflow.png)
+
+![input interface](img/uiworkflow.PNG)
 
 The initial classes for the UI were represented as follows.
 ![input interface](img/input_tree.png)
