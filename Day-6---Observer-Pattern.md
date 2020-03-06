@@ -27,9 +27,9 @@ Each Observer is attached to a corresponding Subject such that when the Subject 
 In today's workshop, the final phase of the TicTacToe design is implemented where the User Interaction feature is fully functional.
 
 The Abstract UI kit is reused to varying degrees and we have seen the implementation on three different platforms:
-The Flutter platform (using dart)
-The Microsoft ASP.NET Blazor platform (using C#)
-And the NCurses (terminal-based) platform (using C#)
+1. The Flutter platform (using dart)
+2. The Microsoft ASP.NET Blazor platform (using C#) and 
+3. The NCurses (terminal-based) platform (using C#)
 In this session, both Blazor platform User event wire-up and NCurses platform implementation are explored.  
 
 The mini-UI Kit series started with the overall design of the User Interface Abstract Factory.  Recall the UI-kit  workflow below
@@ -98,13 +98,13 @@ Secondly, reference is made to a new method in the TicTacToeGame strategy class.
         }
 ```
 The observers comprised the following classes:
-`DNCInputAction`
-`DNCMouseInputAction`
-`DNCTextInputAction`
+- `DNCInputAction`
+- `DNCMouseInputAction`
+- `DNCTextInputAction`
 and the publishers were as follows:
-`DNCInputMethod`
-`DNCMouseInputMethod`
-`DNCTextInputMethod`
+- `DNCInputMethod`
+- `DNCMouseInputMethod`
+- `DNCTextInputMethod`
 
 Interestingly, the NCurses system merges the handling of text and mouse input such that the mouse input is considered as text input having different properties.  As such can be handled similarly, in which case, only the generic `DNCInputMethod` and `GenericInputAction` classes needed to be applied.
 
