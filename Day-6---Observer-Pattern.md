@@ -55,7 +55,7 @@ An approximation to the overall UI-kit design is shown in the representation bel
 
 ![UI Framework](img/ui_framework.png)
 
-This is considered an approximation because, in the figure above, the User Interaction is being used by User Interface components. In the above figure particularly, this is shown to be the `AbstractTicTacToeBoardSpace` whereas in practice it can be any UI component including the Board as well as the BoardSpace components developed in this mini-series.
+This is considered an approximation because, in the figure above, the User Interaction is being used by User Interface components. In the above figure particularly, this is shown to be the `AbstractTicTacToeBoardSpace` whereas in practice it can be any UI component, either the Board or the BoardSpace components developed in this mini-series.
 
 # Tic-tac-toe Observer Code Structure
 
