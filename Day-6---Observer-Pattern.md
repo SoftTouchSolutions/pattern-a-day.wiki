@@ -127,7 +127,8 @@ The User Interaction feature on the  Blazor platform did not follow the observer
 
 For the NCurses case we made use of the [dotnet-curses](https://github.com/MV10/dotnet-curses) package which implements a wrapper for the Unix NCurses terminal user interface library.  The Abstract Factory downstream concretions were implemented as follows:
 
-`*DNCTicTacToeBoard*`
+**`DNCTicTacToeBoard.razor`**
+
 ```csharp
 using System;
 using Mindmagma.Curses;
@@ -263,7 +264,7 @@ namespace tictactoeweb.Shared.DesignPatterns{
 }
 ```
 
-**`DNCTicTacToeBoardSpace`**
+**`DNCTicTacToeBoardSpace.razor`**
 ```csharp
 using System;
 using System.Linq;
