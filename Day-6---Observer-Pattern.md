@@ -101,6 +101,7 @@ The observers comprised the following classes:
 - `DNCInputAction`
 - `DNCMouseInputAction`
 - `DNCTextInputAction`
+
 and the publishers were as follows:
 - `DNCInputMethod`
 - `DNCMouseInputMethod`
@@ -321,7 +322,7 @@ namespace tictactoeweb.Shared.DesignPatterns{
 }
 ```
 
-Observe that User interaction is handled by the `DNCTicTacToeBoard` class by initialising the `DNCInputMethod` and attaching the `DNCInputActionMethod.
+Observe that User interaction is handled by the `DNCTicTacToeBoard` class by initialising the `DNCInputMethod` and attaching the `DNCInputActionMethod`.
 
 The `Main()` method calls the `DNCTicTacToeBoard.play()` that renders the board and spaces and listens for both keyboard and mouse inputs.
 
