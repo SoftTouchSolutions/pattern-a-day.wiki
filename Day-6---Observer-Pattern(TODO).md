@@ -54,7 +54,7 @@ An approximation to the overall UI-kit design is shown in the representation bel
 
 ![UI Framework](img/ui_framework.png)
 
-This is considered an approximation because, in the figure above, the User Interaction is being used by User Interface components. In the above figure particularly, this is shown to be the `AbstractTicTacToeBoardSpace` component whereas in practice it can be any UI component including the Board as well as the BoardSpace components developed in this mini-series.
+This is considered an approximation because, in the figure above, the User Interaction is being used by User Interface components. In the above figure particularly, this is shown to be the `AbstractTicTacToeBoardSpace` whereas in practice it can be any UI component including the Board as well as the BoardSpace components developed in this mini-series.
 
 # Tic-tac-toe Observer Code Structure
 
@@ -65,18 +65,22 @@ First, the User Interaction logic was added to implement the gameplay between a 
 ```csharp
 public class TicTacToeGame:ITicTacToeStrategy {
      ...
-        public static void gameLoop() {
-            var tictactoe = new TicTacToeGame();
-            tictactoe.getNextState();
-            while (!tictactoe.isBoardFilled()) {
-            tictactoe.getNextState();
-            if (tictactoe.isWinState())break;
+         public void gamePlay(int idx=-1){
+            if(this.isWinState()||this.isBoardFilled())this.reset();
+            if(idx!=-1){
+                this.XTurnToPlay=false;
+                if(this.gameState[idx].Equals("-")){
+                    this.gameState[idx]="X";
+                }else return;
+                if(this.isWinState()){
+                    this.winner="X Wins";
+                    return;
+                }else if(this.isBoardFilled()){
+                    this.winner="game was a draw";
+                    return;
+                }
             }
-            if(tictactoe.isWinState())
-                Console.WriteLine((tictactoe.XTurnToPlay ? "O" : "X") + " wins");
-            else 
-                Console.WriteLine("game was a draw");
-            tictactoe.printState();
+            this.getNextState();
         }
     ...
 }
@@ -84,7 +88,318 @@ public class TicTacToeGame:ITicTacToeStrategy {
 
 ![user interaction changes](img/interaction_diff.png)
 
-Secondly,
+Secondly, reference is made to a new method in the TicTacToeGame strategy class.  The method `gameStarted()`,  is used to display startup information by checking if the game has been started.
+  
+```csharp
+        public bool gameStarted() {
+            return this.gameState.ToList().Contains("X")
+                || this.gameState.ToList().Contains("O");
+        }
+```
+The observers comprised the following classes:
+`DNCInputAction`
+`DNCMouseInputAction`
+`DNCTextInputAction`
+and the publishers were as follows:
+`DNCInputMethod`
+`DNCMouseInputMethod`
+`DNCTextInputMethod`
+
+Interestingly, the NCurses system merges the handling of text and mouse input such that the mouse input is considered as text input having different properties.  As such can be handled similarly, in which case, only the generic `DNCInputMethod` and `GenericInputAction` classes needed to be applied.
 
 # Tic-tac-toe Application 
+Two full TicTacToe games were made.  One using the terminal-based NCurses library and one using Microsoft ASP.NET Blazor platform.  Both libraries were based on C#.  
 
+The User Interaction feature on the  Blazor platform did not follow the observer pattern implementation as the Event system within Blazor did not have a friendly mapping to our Observer interface.  As such, an easier event wire-up supplied by Blazor was used.  The down-side was that the use of keyboard events was not implemented due to limitations posed by Blazor.  The limitation was that Blazor events were based on user input HTML tags. Therefore the `BlazorTicTacToeBoardSpace` had to have `Button` components to enable mouse-click and input element to enable key-press events. Furthermore, the text-input element would need to have a focus. A workaround this was to revert to using javascript DOM events and have Blazor receive them using the Javascript-Blazor inter-operation, but this wasn't attempted in this session.  Therefore only the mouse-click event was implemented for the Blazor platform.
+
+`*Observer
+```csharp
+...
+<BlazorTicTacToeBoardSpace Idx=i TicTacToe="tictactoe" @onclick=@(()=>PlayGame(idx))/>
+    private void PlayGame(int idx=-1)
+    {
+        tictactoe.gamePlay(idx);
+    }
+...
+```
+
+For the NCurses case we made use of the [dotnet-curses](https://github.com/MV10/dotnet-curses) package which implements a wrapper for the Unix NCurses terminal user interface library.  The Abstract Factory downstream concretions were implemented as follows:
+
+`*DNCTicTacToeBoard*`
+```csharp
+using System;
+using Mindmagma.Curses;
+
+namespace tictactoeweb.Shared.DesignPatterns{
+
+    public class DNCTicTacToeBoard
+    {
+        private TicTacToeGame _tictactoe=new TicTacToeGame();
+        private DNCInputMethod _iListener;
+        private static IntPtr _screen;
+
+        public DNCTicTacToeBoard(){
+            _screen = NCurses.InitScreen();
+            _iListener=new DNCInputMethod(_tictactoe);
+            _iListener.Attach(new DNCInputAction(this,_iListener,"TicTacToeTextAction"));
+            NCurses.NoDelay(_screen, true);
+            NCurses.NoEcho();
+            // some terminals require this to differentiate mouse "keys" from random keyboard input
+            NCurses.Keypad(_screen, true);
+        }
+
+        public void Render(){
+            NCurses.Clear();
+            NCurses.MoveAddString(0, 0, "Click a button or use QWE-ASD-ZXC keys.");
+            NCurses.MoveAddString(2, 0, _tictactoe.winner);
+            for(int i=0;i<9;i++){
+                DNCTicTacToeBoardSpace.Render(_tictactoe,i);
+            }
+            NCurses.Move(NCurses.Lines - 1, NCurses.Columns - 1);
+        }
+
+        public void Play(){
+
+            this.Render();
+
+            // not reporting mouse movement?
+            // https://stackoverflow.com/questions/52047158/report-mouse-position-for-ncurses-on-windows/52053196
+            // https://stackoverflow.com/questions/7462850/mouse-movement-events-in-ncurses
+
+            var eventsToReport =
+                CursesMouseEvent.BUTTON1_CLICKED |
+                CursesMouseEvent.BUTTON2_CLICKED |
+                CursesMouseEvent.REPORT_MOUSE_POSITION;
+
+            var availableMouseEvents = NCurses.MouseMask(eventsToReport, out uint oldMask);
+            //int i=2;
+            bool exit = false;
+            bool update = true;
+            while(!exit)
+            {
+                switch(NCurses.GetChar())
+                {
+                    case CursesKey.MOUSE:
+                        try
+                        {
+                            NCurses.GetMouse(out MouseEvent mouse);
+                            // NCurses.MoveAddString(3, 0, $"{mouse.x.ToString("000")}  {mouse.y.ToString("000")}");
+                            DNCTicTacToeBoardSpace.PlayMouse(_tictactoe,mouse);
+                            update = true;
+                        }
+                        catch (DotnetCursesException)
+                        {
+                            // no events in the queue
+                        }
+                        break;
+
+                    case (int)'Q':
+                    case (int)'q':
+                        _tictactoe.gamePlay(0);
+                        _iListener.Notify();
+                        break;
+                    case (int)'W':
+                    case (int)'w':
+                        _tictactoe.gamePlay(1);
+                        _iListener.Notify();
+                        break;
+                    case (int)'E':
+                    case (int)'e':
+                        _tictactoe.gamePlay(2);
+                        _iListener.Notify();
+                        break;
+                    case (int)'A':
+                    case (int)'a':
+                        _tictactoe.gamePlay(3);
+                        _iListener.Notify();
+                        break;
+                    case (int)'S':
+                    case (int)'s':
+                        _tictactoe.gamePlay(4);
+                        _iListener.Notify();
+                        break;
+                    case (int)'D':
+                    case (int)'d':
+                        _tictactoe.gamePlay(5);
+                        _iListener.Notify();
+                        break;
+                    case (int)'Z':
+                    case (int)'z':
+                        _tictactoe.gamePlay(6);
+                        _iListener.Notify();
+                        break;
+                    case (int)'X':
+                    case (int)'x':
+                        _tictactoe.gamePlay(7);
+                        _iListener.Notify();
+                        break;
+                    case (int)'C':
+                    case (int)'c':
+                        _tictactoe.gamePlay(8);
+                        _iListener.Notify();
+                        break;
+                    case -1:
+                        // no input received
+                        break;
+
+                    default:
+                        //textListener.Notify();
+                        exit =true;// i--==0?true:false;
+                        break;
+                }
+
+                if (update)
+                {
+                    // NCurses.Move(NCurses.Lines - 1, NCurses.Columns - 1);
+                    // NCurses.Refresh();
+                    _iListener.Notify();
+                    update = false;
+                }
+            }
+        }
+    }
+}
+```
+
+**`DNCTicTacToeBoardSpace`**
+```csharp
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Collections;
+using Mindmagma.Curses;
+
+namespace tictactoeweb.Shared.DesignPatterns{
+
+    public class DNCTicTacToeBoardSpace
+    {
+        private static IntPtr _Win;
+        private static string[] ky={"Q","W","E","A","S","D","Z","X","C"};
+        private static int voff=4,hoff=2,sw=10,sh=5;
+
+        public static void Render(TicTacToeGame tictactoe, int i){
+            int j=i/3,k=i%3;
+            _Win=NCurses.NewWindow(sh, sw, voff+(j*sh-1), hoff+(k*sw-1));
+            NCurses.Refresh();
+            NCurses.Box(_Win,(char)0,(char)0);
+            NCurses.WindowRefresh(_Win);
+            if(!tictactoe.gameStarted()){
+                BoxText(ky[i]);
+            }else
+            if( (tictactoe.windex!=-1 
+                && tictactoe.winstates[tictactoe.windex].ToList().Contains(i)) ){
+                    NCurses.StartColor();
+                    NCurses.InitPair(1,CursesColor.RED,CursesColor.YELLOW);
+                    NCurses.AttributeOn(NCurses.ColorPair(1));
+                    BoxText(tictactoe.gameState[i]);
+                    NCurses.AttributeOff(NCurses.ColorPair(1));
+                }
+            else{
+                    BoxText(tictactoe.gameState[i]);
+            }
+        }
+        public static void PlayMouse(TicTacToeGame tictactoe, MouseEvent me)
+        {
+            for(int i=0;i<9;i++){
+                int j=i/3,k=i%3;
+                if(voff+j*sh<me.y && voff+j*sh+sh>me.y && hoff+k*sw<me.x && hoff+k*sw+sw>me.x)
+                    tictactoe.gamePlay(i);
+            }
+        }
+
+        public static void BoxText(string text)
+        {
+            int y,x;
+            NCurses.GetMaxYX(_Win,out y,out x);
+            y/=2;x/=2;
+            x-=text.Length/2;
+            NCurses.MoveWindowAddString(_Win,y,x,text);
+            NCurses.WindowRefresh(_Win);
+        }
+    }
+}
+```
+
+Observe that User interaction is handled by the `DNCTicTacToeBoard` class by initialising the `DNCInputMethod` and attaching the `DNCInputActionMethod.
+
+The `Main()` method calls the `DNCTicTacToeBoard.play()` that renders the board and spaces and listens for both keyboard and mouse inputs.
+
+**`Program.cs`**
+```csharp
+        static void Main(string[] args)
+        {
+            try
+            {
+                tictactoe.Play();
+            }
+            finally
+            {
+                NCurses.EndWin();
+            }
+        }
+```
+The `DNCInputAction` responds to notifications from `DNCInputMethod` by simply rerendering the board.
+
+**`DNCInputMethod`**
+```csharp
+using System;
+
+namespace tictactoeweb.Shared.DesignPatterns{
+
+  /// <summary>
+
+  /// The 'Subject' abstract class
+
+  /// </summary>
+
+  public class DNCInputMethod : AbstractInputMethod
+  {
+      protected TicTacToeGame _subjectState;
+ 
+    // Gets or sets subject state
+
+    public TicTacToeGame SubjectState
+    {
+      get { return _subjectState; }
+      set { _subjectState = value; }
+    }
+    public DNCInputMethod(TicTacToeGame tictactoe){
+        this.SubjectState=tictactoe;
+    }
+  }
+ 
+ }
+```
+**`DNCInputAction`**
+```csharp
+  public class DNCInputAction : AbstractInputAction
+  {
+    protected string _name;
+    protected TicTacToeGame _observerState;
+    protected DNCInputMethod _subject;
+    private DNCTicTacToeBoard _tictactoe;
+
+    public DNCInputAction(DNCTicTacToeBoard tictactoe, DNCInputMethod subject, string name)
+    {
+      this._tictactoe=tictactoe;
+      this._name=name;
+      this._subject=subject;
+    }
+    public override void Update()
+    {
+      _observerState = _subject.SubjectState;
+      _tictactoe.Render();
+    }
+```
+
+# Summary
+
+Today's workshop saw the implementation of the complete TicTacToe game which incorporated the user interaction.
+
+The user interaction feature was implemented using the Observer pattern.  
+
+The Blazor TicTacToeGame can be played [here](http://apps.softtouchsolutions.net/apps/blazor/tictactoegame/). The full article lives here. Below are the screenshots.
+
+![Blazor TicTacToe game](img/ui_kit_blazor_demo.png)
+
+![Ncurses TicTacToe game](img/dnc_demo.png)
