@@ -112,7 +112,7 @@ Two full TicTacToe games were made.  One using the terminal-based NCurses librar
 
 The User Interaction feature on the  Blazor platform did not follow the observer pattern implementation as the Event system within Blazor did not have a friendly mapping to our Observer interface.  As such, an easier event wire-up supplied by Blazor was used.  The down-side was that the use of keyboard events was not implemented due to limitations posed by Blazor.  The limitation was that Blazor events were based on user input HTML tags. Therefore the `BlazorTicTacToeBoardSpace` had to have `Button` components to enable mouse-click and input element to enable key-press events. Furthermore, the text-input element would need to have a focus. A workaround this was to revert to using javascript DOM events and have Blazor receive them using the Javascript-Blazor inter-operation, but this wasn't attempted in this session.  Therefore only the mouse-click event was implemented for the Blazor platform.
 
-`*Observer
+**`BlazorTicTacToeBoard.razor`**
 ```csharp
 ...
 <BlazorTicTacToeBoardSpace Idx=i TicTacToe="tictactoe" @onclick=@(()=>PlayGame(idx))/>
