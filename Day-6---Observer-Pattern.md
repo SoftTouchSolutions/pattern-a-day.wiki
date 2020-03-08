@@ -329,17 +329,17 @@ The `Main()` method calls the `DNCTicTacToeBoard.play()` that renders the board 
 
 **`Program.cs`**
 ```csharp
-        static void Main(string[] args)
-        {
-            try
-            {
-                tictactoe.Play();
-            }
-            finally
-            {
-                NCurses.EndWin();
-            }
-        }
+static void Main(string[] args)
+{
+    try
+    {
+        tictactoe.Play();
+    }
+    finally
+    {
+        NCurses.EndWin();
+    }
+}
 ```
 The `DNCInputAction` responds to notifications from `DNCInputMethod` simply by rerendering the board.
 
