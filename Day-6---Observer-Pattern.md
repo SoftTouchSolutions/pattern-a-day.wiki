@@ -341,7 +341,7 @@ The `Main()` method calls the `DNCTicTacToeBoard.play()` that renders the board 
             }
         }
 ```
-The `DNCInputAction` responds to notifications from `DNCInputMethod` by simply rerendering the board.
+The `DNCInputAction` responds to notifications from `DNCInputMethod` simply by rerendering the board.
 
 **`DNCInputMethod`**
 ```csharp
