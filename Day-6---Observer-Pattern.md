@@ -12,7 +12,7 @@ The observer pattern simulates a publisher-subscriber system where multiple subs
 
 The Observer Pattern in UML looks like this:
 
-![Observer Pattern](img/observer_uml.png)
+![Observer Pattern](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/observer_uml.png)
 
 # Participating Structure 
 
@@ -20,11 +20,11 @@ This pattern has two major players, the Subscriber and the Subject.  The Subscri
 
 Multiple Observers may be attached to a single Subject and listens for changes in the Subject.  Each of the corresponding parties has abstractions and concrete classes.
 
-Each Observer is attached to a corresponding Subject such that when the Subject state changes, the notify method calls the Update method on all attached Observers.
+Each Observer is attached to a corresponding Subject such that when the Subject state changes, the `Notify()` method calls the `Update()` method on all attached Observers.
 
 # Intent and Tic-tac-toe Motivation 
 
-In today's workshop, the final phase of the TicTacToe design is implemented where the User Interaction feature is fully functional.
+In today's workshop, the final phase of the TicTacToe design is implemented where the User Interaction feature is made fully functional.
 
 The Abstract UI kit is reused to varying degrees and we have seen the implementation on three different platforms:
 1. The Flutter platform (using dart)
@@ -34,26 +34,26 @@ In this session, both Blazor platform User event wire-up and NCurses platform im
 
 The mini-UI Kit series started with the overall design of the User Interface Abstract Factory.  Recall the UI-kit  workflow below
 
-![input interface](img/uiworkflow.PNG)
+![input interface](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/uiworkflow.PNG)
 
 The initial classes for the UI were represented as follows.
-![input interface](img/input_tree.png)
+![input interface](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/input_tree.png)
 
 The workshop today focuses on the last two tasks of the overall workflow.  That is, on the ActivateUserInput and RespondToUserInput aspects of the mini-UI kit. You may have already guessed how these fall in line with the Observer pattern.  Here the Subject is represented with the `AbstractTicTacToeInputMethod` publisher and the Observer with the `AbstractTicTacToeInputAction` which subscribes to the `AbstractTicTacToeInputMethod`.  
 
 Using the [Factory method](Day-5---Factory-Pattern.md) we again embed two different types of Subscribers and Publishers.  The `AbstractTicTacToeTextInputMethod` publisher, with the corresponding `AbstractTicTacToeTextInputAction` subscriber and the `AbstractTicTacToeMouseInputMethod` publsiher and corresponding `AbstractTicTacToeTextInputMethod`.  The class structure along with the abstractions is in the illustration below.
 
-![User Interface classes](img/input_method.png)
+![User Interface classes](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/input_method.png)
 
 Notice that there are three Concretions for each Abstraction instead of two.  The third concretion represents a generic/default concretion.   Assuming each Factory concretion is a switch case, then the third concretion i.e. `FlutterInputMethod` and `FlutterInputAction` represent the default implementation. The following TicTacToe User interface input Observer design is derived.
 
-![User Input Observer design](img/input_observer.png)
+![User Input Observer design](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/input_observer.png)
 
 Also, observe that in the initial designs, the Flutter UIKit was used as the concrete classes.  However, in this session, the focus was shifted away from flutter implementation to the NCurses and Blazor platforms.  Thus the observer pattern concretions can be substituted with the various UI-kits as was done having both Blazor and NCurses concretions.  This pattern has been observed in previous sessions within the mini-UI kit series and this is the idea behind the Abstract Factory pattern.  The concept is using a single Abstract Factory abstraction various Kits can be manufactured.  However, let us not deviate from the Observer pattern as this has been covered in [Day 3](Day-3---Abstract-Factory.md).  It is, however, mentioned here as the generative pattern consisting of the Abstract Factory, Factory and Observer patterns are super-imposed within today's session and this explains the degree of complexity in the UML diagram.
 
 An approximation to the overall UI-kit design is shown in the representation below.
 
-![UI Framework](img/ui_framework.png)
+![UI Framework](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/ui_framework.png)
 
 This is considered an approximation because, in the figure above, the User Interaction is being used by User Interface components. In the above figure particularly, this is shown to be the `AbstractTicTacToeBoardSpace` whereas in practice it can be any UI component, either the Board or the BoardSpace components developed in this mini-series.
 
@@ -87,7 +87,7 @@ public class TicTacToeGame:ITicTacToeStrategy {
 }
 ```
 
-![user interaction changes](img/interaction_diff.png)
+![user interaction changes](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/interaction_diff.png)
 
 Secondly, reference is made to a new method in the TicTacToeGame strategy class.  The method `gameStarted()`,  is used to display startup information by checking if the game has been started.
   
@@ -403,6 +403,6 @@ The user interaction feature was implemented using the Observer pattern.
 
 The Blazor TicTacToeGame can be played [here](http://apps.softtouchsolutions.net/apps/blazor/tictactoegame/). The full article lives [here](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/Day-6---Observer-Pattern). Below are the screenshots.
 
-![Blazor TicTacToe game](img/ui_kit_blazor_demo.png)
+![Blazor TicTacToe game](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/ui_kit_blazor_demo.png)
 
-![Ncurses TicTacToe game](img/dnc_demo.png)
+![Ncurses TicTacToe game](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/dnc_demo.png)
