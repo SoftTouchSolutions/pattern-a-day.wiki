@@ -401,7 +401,7 @@ Today's workshop saw the implementation of the complete TicTacToe game which inc
 
 The user interaction feature was implemented using the Observer pattern.  
 
-The Blazor TicTacToeGame can be played [here](http://apps.softtouchsolutions.net/apps/blazor/tictactoegame/). The full article lives [here](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/Day-6---Observer-Pattern). Below are the screenshots.
+The Blazor TicTacToeGame can be played [here](http://apps.softtouchsolutions.net/apps/blazor/tictactoegame/). The full article lives [here](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/Day-6---Observer-Pattern). Below are some screenshots.
 
 ![Blazor TicTacToe game](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/ui_kit_blazor_demo.png)
 
