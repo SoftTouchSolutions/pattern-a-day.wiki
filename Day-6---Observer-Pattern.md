@@ -45,7 +45,7 @@ Using the [Factory method](Day-5---Factory-Pattern.md) we again embed two differ
 
 ![User Interface classes](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/input_method.png)
 
-Notice that there are three Concretions for each Abstraction instead of two.  The third concretion represents a generic/default concretion.   Assuming each Factory concretion is a switch case, then the third concretion i.e. `FlutterInputMethod` and `FlutterInputAction` represent the default implementation. The following TicTacToe User interface input Observer design is derived.
+Notice that there are three Concretions for each Abstraction instead of two.  The third concretion represents a generic/default concretion.   Assuming each Factory concretion is a switch case, then the third concretion i.e. `FlutterInputMethod` and `FlutterInputAction` represents the default implementation. The following TicTacToe User interface input Observer design is derived.
 
 ![User Input Observer design](https://github.com/SoftTouchSolutions/pattern-a-day/wiki/img/input_observer.png)
 
