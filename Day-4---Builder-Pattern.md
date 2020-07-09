@@ -40,7 +40,7 @@ The difference between the two is that while the former, `FlutterTicTacToeBoard`
 ![builder ui](img/builder_faces.png)
 
 # Tic-tac-toe Builder Code Structure
-Following from code in [Day 3](Day-3---Abstract-Factory-Pattern.md) we add a `ITicTacToeBoardLine` interface and `FlutterTicTacToeBoardLine` realisation of the interface to render the winning strike line and add this as a part of the products to be built. In addition we add two extra classes incuding the `FlutterTicTacToeGWBoard`, `FlutterTicTacToeGWBoardSpace`.  These implement the `ITicTacToeBoard` and `ITicTacToeBoardSpace` respectively and in the practical terms the feature of winning spaces having the yellow background.
+Following from code in [Day 3](Day-3---Abstract-Factory-Pattern.md) we add a `ITicTacToeBoardLine` interface and `FlutterTicTacToeBoardLine` realisation of the interface to render the winning strike line and add this as a part of the products to be built. In addition, we add two extra classes incuding the `FlutterTicTacToeGWBoard`, `FlutterTicTacToeGWBoardSpace`.  These implement the `ITicTacToeBoard` and `ITicTacToeBoardSpace` respectively and in the practical terms the feature of winning spaces having the yellow background.
 
 
 ```dart
