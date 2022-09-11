@@ -1,2 +1,1 @@
-### Throne of Games
-- [Tetris](SoftTouchSolutions/softtouchsolutions.github.io)
+- [Tetris](https://softtouchsolutions.github.io/tetrix/tetrix.html)
